@@ -21,7 +21,7 @@
     <sch:title>f:HumanName/f:family</sch:title>
     <sch:rule context="f:HumanName/f:family">
       <sch:assert test="count(f:id) &lt;= 1">id: maximum cardinality of 'id' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/SegundoApellido']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/SegundoApellido': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/SegundoApellido|1.0.0']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/SegundoApellido|1.0.0': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:value) &lt;= 1">value: maximum cardinality of 'value' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>

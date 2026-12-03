@@ -12,8 +12,8 @@
   <sch:pattern>
     <sch:title>f:Address</sch:title>
     <sch:rule context="f:Address">
-      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/geolocation|5.3.0']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/geolocation|5.3.0': maximum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-tipo-de-via']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-tipo-de-via': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'http://hl7.org/fhir/StructureDefinition/geolocation|5.4.1']) &lt;= 1">extension with URL = 'http://hl7.org/fhir/StructureDefinition/geolocation|5.4.1': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-tipo-de-via|1.0.0']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-tipo-de-via|1.0.0': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:line) &gt;= 1">line: minimum cardinality of 'line' is 1</sch:assert>
       <sch:assert test="count(f:city) &gt;= 1">city: minimum cardinality of 'city' is 1</sch:assert>
     </sch:rule>
@@ -22,8 +22,8 @@
     <sch:title>f:Address/f:city</sch:title>
     <sch:rule context="f:Address/f:city">
       <sch:assert test="count(f:id) &lt;= 1">id: maximum cardinality of 'id' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas': minimum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas|1.0.0']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas|1.0.0': minimum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas|1.0.0']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-comunas|1.0.0': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:value) &lt;= 1">value: maximum cardinality of 'value' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>
@@ -31,8 +31,8 @@
     <sch:title>f:Address/f:district</sch:title>
     <sch:rule context="f:Address/f:district">
       <sch:assert test="count(f:id) &lt;= 1">id: maximum cardinality of 'id' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias': minimum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias|1.0.0']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias|1.0.0': minimum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias|1.0.0']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-provincias|1.0.0': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:value) &lt;= 1">value: maximum cardinality of 'value' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>
@@ -40,8 +40,8 @@
     <sch:title>f:Address/f:state</sch:title>
     <sch:rule context="f:Address/f:state">
       <sch:assert test="count(f:id) &lt;= 1">id: maximum cardinality of 'id' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones': minimum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones|1.0.0']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones|1.0.0': minimum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones|1.0.0']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-regiones|1.0.0': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:value) &lt;= 1">value: maximum cardinality of 'value' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>
@@ -49,8 +49,8 @@
     <sch:title>f:Address/f:country</sch:title>
     <sch:rule context="f:Address/f:country">
       <sch:assert test="count(f:id) &lt;= 1">id: maximum cardinality of 'id' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises': minimum cardinality of 'extension' is 1</sch:assert>
-      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises|1.0.0']) &gt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises|1.0.0': minimum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises|1.0.0']) &lt;= 1">extension with URL = 'https://interoperabilidad.minsal.cl/fhir/ig/eis/StructureDefinition/eis-paises|1.0.0': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:value) &lt;= 1">value: maximum cardinality of 'value' is 1</sch:assert>
     </sch:rule>
   </sch:pattern>

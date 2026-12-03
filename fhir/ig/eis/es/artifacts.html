@@ -1,0 +1,1457 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+<head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
+    <title> - EIS - Guía de Estándares de Información de Salud</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="http://hl7.org/fhir" />
+
+    <link href="fhir.css" rel="stylesheet" />
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet" />
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet" />
+    <link href="assets/css/pygments-manni.css" rel="stylesheet" />
+    <link href="assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="assets/css/prism.css" rel="stylesheet" /> <!-- Placeholder for child template CSS declarations -->
+<link href="assets/css/hl7chile.css" rel="stylesheet" />
+<script type="text/javascript" src="https://www.googletagmanager.com/gtag/js?id=G-HLBNC861DJ" async>
+</script>
+
+    <script type="text/javascript" src="fhir-table-scripts.js">
+    </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/apple-touch-icon-144-precomposed.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/apple-touch-icon-114-precomposed.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/apple-touch-icon-72-precomposed.png" />
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/apple-touch-icon-57-precomposed.png" />
+    <link rel="shortcut icon" href="assets/ico/favicon.png" />
+</head>
+
+<!-- JORGE MANSILLA -->
+<!-- Google tag (gtag.js) -->
+<!-- 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KDP1SHWXWT"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'G-KDP1SHWXWT');
+</script>
+-->
+<!-- Franco: Nota Para Mansilla Revisa este script genera errores al subir en Build -->
+
+
+
+<body onload="document.body.style.opacity='1'">
+    
+    
+    
+    
+    <script src="assets/js/prism.js"></script>
+
+    <style type="text/css">
+        h2 {
+            --heading-prefix:"9"
+        }
+        
+        h3,
+        h4,
+        h5,
+        h6 {
+            --heading-prefix:"9"
+        }
+    </style>
+    <div id="segment-header" class="segment">
+        <!-- segment-header -->
+        <div class="container">
+            <!-- container -->
+            <!-- Placeholder for child template header declarations -->
+
+<div id="project-nav">
+    <a id="hl7chile-logo" no-external="true" href="http://hl7chile.cl">
+        <img height="71" alt="Visitar HL7 Chile" src="assets/images/hl7chile-logo.png" />
+    </a>
+</div>
+<div id="family-nav">
+    <a id="hl7-international-logo" no-external="true" href="https://www.hl7.org/"><img height="60" alt="Visitar HL7 FHIR Internacional" src="assets/images/LOGO_FHIR.svg" /> </a>
+</div>
+
+<!--
+<div id="hl7-search">
+  <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+</div>
+--> 
+            <div id="ig-status">
+                <p><span style="font-size:12pt;font-weight:bold">EIS - Guía de Estándares de Información de Salud</span>
+                    <br/>
+                    <span style="display:inline-block;">1.0.0 - trial-use
+
+
+
+  <img alt="Chile flag" src="assets/images/chl.svg" height="16" title="Chile"/>
+ 
+                    </span>
+                </p>
+            </div>
+        </div>
+        <!-- /container -->
+    </div>
+    <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">
+        <!-- segment-navbar -->
+        <div id="stripe"> </div>
+        <div class="container">
+            <!-- container -->
+            <!-- HEADER CONTENT -->
+
+            <nav class="navbar navbar-inverse">
+                <!--status-bar-->
+                <div class="container">
+                    <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+                    <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+                    <div class="nav-collapse collapse navbar-inverse-collapse">
+                        <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Introducción
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="marco-normativo.html">Marco Normativo</a>
+      </li>
+      <li>
+        <a href="modelo-informacion.html">Modelo de Información</a>
+      </li>
+      <li>
+        <a href="casos-uso.html">Casos de Uso</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="conjuntos-datos.html">Conjuntos de Datos</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Terminologías
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="terminologias.html">Listas de Códigos y Estándares Semánticos</a>
+      </li>
+      <li>
+        <a href="estandares-complementarios.html">Estándares Complementarios</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="artifacts.html">Artefactos</a>
+  </li>
+  <li>
+    <a href="changes.html">Historial de Cambios</a>
+  </li>
+</ul>
+                    </div>
+                    <!-- /.nav-collapse -->
+                </div>
+                <!-- /.container -->
+            </nav>
+            <!-- /.navbar -->
+            <!-- /HEADER CONTENT -->
+        </div>
+        <!-- /container -->
+    </div>
+    <!-- /segment-navbar -->
+    <!--status-bar-->
+    
+    <div id="segment-breadcrumb" class="segment">
+        <!-- segment-breadcrumb -->
+        <div class="container">
+            <!-- container -->
+            <ul class="breadcrumb">
+                 
+            </ul>
+        </div>
+        <!-- /container -->
+    </div>
+    <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">
+        <!-- segment-content -->
+        <div class="container">
+            <!-- container -->
+            <div class="row">
+                <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">This page is part of the Guía de Estandares de Informacionde Salud (v1.0.0: <a data-no-external="true" href="https://confluence.hl7.org/display/HL7/HL7+Balloting" title="Standard for Trial-Use">STU</a>1) based on <a data-no-external="true" href="http://hl7.org/fhir/R4">FHIR (HL7® FHIR® Standard) R4</a>. This is the current published version.  For a full list of available versions, see the <a data-no-external="true" href="https://interoperabilidad.minsal.cl/fhir/ig/eis/history.html">Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Resumen de artefactos</h2>
+  
+  
+  
+  
+  <!--DO NOT EDIT THIS FILE - It is generated by https://github.com/HL7/ig-template-base/blob/master/scripts/createArtifactSummary.xslt and any changes made will be overwritten--><div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     class="markdown-toc">
+   <p>Contenido:</p>
+   <ul>
+      <li>
+         <a href="#1">Estructuras: Modelos lógicos</a>
+      </li>
+      <li>
+         <a href="#2">Estructuras: Perfiles de tipos de datos</a>
+      </li>
+      <li>
+         <a href="#3">Estructuras: Definiciones de ampliación</a>
+      </li>
+      <li>
+         <a href="#4">Terminología: Conjuntos de valores</a>
+      </li>
+      <li>
+         <a href="#5">Terminología: Sistemas de códigos</a>
+      </li>
+   </ul>
+</div>
+<div xmlns="http://www.w3.org/1999/xhtml"
+     xmlns:f="http://hl7.org/fhir"
+     xmlns:html="http://www.w3.org/1999/xhtml">
+   <p>Esta página proporciona una lista de los artefactos FHIR definidos como parte de esta guía de implementación.</p>
+   <a name="1"> </a>
+   <h3>Estructuras: Modelos lógicos </h3>
+    <p>Estos definen modelos de datos que representan el dominio cubierto por esta guía de implementación en términos más favorables para las empresas que los recursos FHIR subyacentes.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-ModeloLogicoEISDireccion.html"
+                  title="StructureDefinition/ModeloLogicoEISDireccion">
+                  <span title="StructureDefinition/ModeloLogicoEISDireccion">Modelo Logico para el tipo de dato Direccion
+</span>
+               </a>
+            </td>
+            <td>
+<p>Modelo Logico para el tipo de dato Nombre</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-ModeloLogicoEISNombre.html"
+                  title="StructureDefinition/ModeloLogicoEISNombre">
+                  <span title="StructureDefinition/ModeloLogicoEISNombre">Modelo Logico para el tipo de dato Nombre
+</span>
+               </a>
+            </td>
+            <td>
+<p>Modelo Logico para el tipo de dato Nombre</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-ModeloLogicoEISRUN.html"
+                  title="StructureDefinition/ModeloLogicoEISRUN">
+                  <span title="StructureDefinition/ModeloLogicoEISRUN">Modelo Logico para el tipo de dato RUN
+</span>
+               </a>
+            </td>
+            <td>
+<p>Modelo Logico para el tipo de dato RUN</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="2"> </a>
+   <h3>Estructuras: Perfiles de tipos de datos </h3>
+    <p>Definen las restricciones de los tipos de datos FHIR para los sistemas que se ajustan a esta guía de implementación.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-deis-identifier.html"
+                  title="StructureDefinition/deis-identifier">
+                  <span title="StructureDefinition/deis-identifier">DEIS Identificador Paciente
+</span>
+               </a>
+            </td>
+            <td>
+<p>Forma de identificar a un paciente en Chile</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-deis-identifier-digit.html"
+                  title="StructureDefinition/deis-identifier-digit">
+                  <span title="StructureDefinition/deis-identifier-digit">DEIS Identificador Paciente con digito
+</span>
+               </a>
+            </td>
+            <td>
+<p>Forma de identificar a un paciente en Chile</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-direccion.html"
+                  title="StructureDefinition/eis-direccion">
+                  <span title="StructureDefinition/eis-direccion">Dirección
+</span>
+               </a>
+            </td>
+            <td>
+<p>Dirección</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-nombre-oficial.html"
+                  title="StructureDefinition/eis-nombre-oficial">
+                  <span title="StructureDefinition/eis-nombre-oficial">Nombre Oficial
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo relacionado con el formato en que se define un nombre oficial según Deis. Se recomienda agregar use para la definición del tipo de nombre</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-nombre-social.html"
+                  title="StructureDefinition/eis-nombre-social">
+                  <span title="StructureDefinition/eis-nombre-social">Nombre Social
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo relacionado con el formato en que se define un nombre social según Deis. Se recomienda agregar use para la definición del tipo de nombre</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="3"> </a>
+   <h3>Estructuras: Definiciones de ampliación </h3>
+    <p>Definen las restricciones de los tipos de datos FHIR para los sistemas que se ajustan a esta guía de implementación.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-comunas.html"
+                  title="StructureDefinition/eis-comunas">
+                  <span title="StructureDefinition/eis-comunas">Códigos para Comunas en Chile
+</span>
+               </a>
+            </td>
+            <td>
+<p>Esta extensión que permite codiificar las Comunas en Chile en el campo de Dirección</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-paises.html"
+                  title="StructureDefinition/eis-paises">
+                  <span title="StructureDefinition/eis-paises">Códigos para Países
+</span>
+               </a>
+            </td>
+            <td>
+<p>Esta extensión que permite codificar los Países en el campo de Dirección</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-provincias.html"
+                  title="StructureDefinition/eis-provincias">
+                  <span title="StructureDefinition/eis-provincias">Códigos para Provincias en Chile
+</span>
+               </a>
+            </td>
+            <td>
+<p>Esta extensión que permite codificar las Provincias en Chile en el campo de Dirección</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-regiones.html"
+                  title="StructureDefinition/eis-regiones">
+                  <span title="StructureDefinition/eis-regiones">Códigos para Regiones en Chile
+</span>
+               </a>
+            </td>
+            <td>
+<p>Esta extensión que permite codificar las Regiones en Chile en el campo de Dirección</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-eis-tipo-de-via.html"
+                  title="StructureDefinition/eis-tipo-de-via">
+                  <span title="StructureDefinition/eis-tipo-de-via">Códigos para Tipo de Via
+</span>
+               </a>
+            </td>
+            <td>
+<p>Esta extensión que permite codificar el tipo de vía en el campo de Dirección</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-SegundoApellido.html"
+                  title="StructureDefinition/SegundoApellido">
+                  <span title="StructureDefinition/SegundoApellido">Segundo Apellido
+</span>
+               </a>
+            </td>
+            <td>
+<p>Segundo Apellido</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="4"> </a>
+   <h3>Terminología: Conjuntos de valores </h3>
+    <p>Definen los conjuntos de códigos utilizados por los sistemas conformes a esta guía de aplicación.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-establecimientoscodigodeis-VS.html"
+                  title="ValueSet/eis-establecimientoscodigodeis-VS">
+                  <span title="ValueSet/eis-establecimientoscodigodeis-VS">Codigo DEIS
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código único el cual permite reconocer de forma inequívoca a cada prestador institucional.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-comunas-vs.html" title="ValueSet/eis-comunas-vs">
+                  <span title="ValueSet/eis-comunas-vs">Comunas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Comunas</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-CondiciondelaActividadLaboral-VS.html"
+                  title="ValueSet/eis-CondiciondelaActividadLaboral-VS">
+                  <span title="ValueSet/eis-CondiciondelaActividadLaboral-VS">Condicion de la Actividad Laboral
+</span>
+               </a>
+            </td>
+            <td>
+<p>La condición de la actividad corresponde a la relación que mantiene la persona con el trabajo al momento del registro, y se vincula con su ciclo de vida laboral, permitiendo identificar su situación de actividad económica.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-consultaclinica-vs.html"
+                  title="ValueSet/eis-consultaclinica-vs">
+                  <span title="ValueSet/eis-consultaclinica-vs">Consulta clínica
+</span>
+               </a>
+            </td>
+            <td>
+<p>Consulta clínica</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-paises-vs.html" title="ValueSet/eis-paises-vs">
+                  <span title="ValueSet/eis-paises-vs">Códigos de países para asignar país de origen a los pacientes
+</span>
+               </a>
+            </td>
+            <td>
+<p>Códigos de países para asignar país de origen a los pacientes</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-nacionalidad-vs.html"
+                  title="ValueSet/eis-nacionalidad-vs">
+                  <span title="ValueSet/eis-nacionalidad-vs">Códigos de países para nacionalidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>Códigos de países para asignar nacionalidad a los pacientes</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-especialidades-farmaceuticas-vs.html"
+                  title="ValueSet/eis-especialidades-farmaceuticas-vs">
+                  <span title="ValueSet/eis-especialidades-farmaceuticas-vs">Especialidades Farmacéuticas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Conjunto de códigos y valores asociados a las especialidades y subespecialidades farmacéuticas o químico-farmacéuticas, que permiten identificar y registrar el ámbito específico de desempeño profesional del prestador individual del área farmacéutica.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-especialidades-bioquimicas-vs.html"
+                  title="ValueSet/eis-especialidades-bioquimicas-vs">
+                  <span title="ValueSet/eis-especialidades-bioquimicas-vs">Especialidades y Subespecialidades Bioquímicas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al conjunto de códigos y valores asociados a las especialidades y subespecialidades bioquímicas, que permiten identificar el ámbito específico de desempeño profesional del prestador individual del área de la bioquímica en el sistema de salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-EspecialidadesySubespecialidadesMedicas-VS.html"
+                  title="ValueSet/eis-EspecialidadesySubespecialidadesMedicas-VS">
+                  <span title="ValueSet/eis-EspecialidadesySubespecialidadesMedicas-VS">Especialidades y Subespecialidades Medicas
+</span>
+               </a>
+            </td>
+            <td>
+<p>La certificación de especialidades y subespecialidades médicas corresponden al proceso mediante el cual se reconoce oficialmente que un prestador individual de salud posee y domina un conjunto de conocimientos, competencias y experiencias específicas, relevantes para el ejercicio profesional en un ámbito determinado de la atención de salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-especialidades-odontologicas-vs.html"
+                  title="ValueSet/eis-especialidades-odontologicas-vs">
+                  <span title="ValueSet/eis-especialidades-odontologicas-vs">Especialidades y Subespecialidades Odontológicas
+</span>
+               </a>
+            </td>
+            <td>
+<p>La certificación de especialidades y subespecialidades odontológicas corresponde al proceso mediante el cual se reconoce oficialmente que un prestador individual del área odontológica posee los conocimientos, competencias y experiencias específicas requeridas para el ejercicio profesional en un ámbito determinado de la atención odontológica.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-especialidades-enfermeria-vs.html"
+                  title="ValueSet/eis-especialidades-enfermeria-vs">
+                  <span title="ValueSet/eis-especialidades-enfermeria-vs">Especialidades y Subespecialidades de Enfermería
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al conjunto de códigos y valores asociados a las especialidades y subespecialidades de enfermería, que permiten identificar el ámbito específico de desempeño profesional del prestador individual del área de enfermería en el sistema de salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-establecimientos-nivel-complejidad-vs.html"
+                  title="ValueSet/eis-establecimientos-nivel-complejidad-vs">
+                  <span title="ValueSet/eis-establecimientos-nivel-complejidad-vs">Establecimientos según Nivel de Complejidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>El nivel de complejidad de los establecimientos que integran la Red Asistencial del Sistema Nacional de Servicios de Salud se determina conforme a lo establecido en el Reglamento Orgánico de los Servicios de Salud, considerando su infraestructura, capacidad resolutiva y tipo de prestaciones que otorgan.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-EstadoCivil-VS.html"
+                  title="ValueSet/eis-EstadoCivil-VS">
+                  <span title="ValueSet/eis-EstadoCivil-VS">Estado Civil
+</span>
+               </a>
+            </td>
+            <td>
+<p>El estado civil es la situación de un individuo jurídica de una persona dentro de la sociedad, determinada principalmente por sus relaciones de familia, que la habilita para ejercer determinados derechos y contraer obligaciones de carácter civil.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-GruposdeOcupaciones-VS.html"
+                  title="ValueSet/eis-GruposdeOcupaciones-VS">
+                  <span title="ValueSet/eis-GruposdeOcupaciones-VS">Grupos de Ocupaciones
+</span>
+               </a>
+            </td>
+            <td>
+<p>La ocupación corresponde al conjunto de tareas y funciones asociadas al empleo que la persona desempeña o ha desempeñado. Una persona puede estar vinculada a una ocupación a través de su empleo principal, un empleo secundario o un empleo desempeñado anteriormente.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-identidad-genero-vs.html"
+                  title="ValueSet/eis-identidad-genero-vs">
+                  <span title="ValueSet/eis-identidad-genero-vs">Identidad de Género
+</span>
+               </a>
+            </td>
+            <td>
+<p>De acuerdo con la Ley 21.120, la identidad de género se entiende como la convicción personal e interna de ser hombre, mujer u otra identidad de género, tal como la persona se percibe a sí misma. Esta puede o no corresponder con el sexo y nombre de pila consignadas en la inscripción de nacimiento.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-LeyesAtencionSaludVS.html"
+                  title="ValueSet/LeyesAtencionSaludVS">
+                  <span title="ValueSet/LeyesAtencionSaludVS">Leyes Relacionadas a la Atención en Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>Leyes que otorgan beneficio de salud por causas específicas y se relacionan con el seguro de salud general de la persona ya sea FONASA o ISAPRE.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-ModalidaddeAtencionFONASA-VS.html"
+                  title="ValueSet/eis-ModalidaddeAtencionFONASA-VS">
+                  <span title="ValueSet/eis-ModalidaddeAtencionFONASA-VS">Modalidad de Atención FONASA
+</span>
+               </a>
+            </td>
+            <td>
+<p>La modalidad de atención FONASA corresponde a la forma en que  una persona afiliada voluntariamente al Fondo Nacional de Salud (FONASA) accede a las prestaciones de salud, permitiéndole contar con los servicios y la protección financiera otorgada por el Seguro Público de Salud</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-modalidad-atencion-vs.html"
+                  title="ValueSet/eis-modalidad-atencion-vs">
+                  <span title="ValueSet/eis-modalidad-atencion-vs">Modalidad de atención
+</span>
+               </a>
+            </td>
+            <td>
+<p>Modalidad de atención</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-NiveldeDiscapacidad-VS.html"
+                  title="ValueSet/eis-NiveldeDiscapacidad-VS">
+                  <span title="ValueSet/eis-NiveldeDiscapacidad-VS">Nivel de Discapacidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>Las personas en situación de discapacidad son aquellas que, en relación con condiciones de salud de carácter físico, psíquico, intelectual, sensorial u otras, y al interactuar con diversas barreras contextuales, actitudinales y ambientales, presentan restricciones en su participación plena y efectiva en la sociedad, en igualdad de condiciones con las demás personas.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-NiveldeInstruccion-VS.html"
+                  title="ValueSet/eis-NiveldeInstruccion-VS">
+                  <span title="ValueSet/eis-NiveldeInstruccion-VS">Nivel de Instrucción
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código del último nivel aprobado</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-OcupacionesDesagregadas-VS.html"
+                  title="ValueSet/eis-OcupacionesDesagregadas-VS">
+                  <span title="ValueSet/eis-OcupacionesDesagregadas-VS">Ocupaciones Desagregadas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código asociados a el detalle de las ocupaciones de un paciente</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-OrigendeDiscapacidad-VS.html"
+                  title="ValueSet/eis-OrigendeDiscapacidad-VS">
+                  <span title="ValueSet/eis-OrigendeDiscapacidad-VS">Origen de Discapacidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>El origen de la discapacidad corresponde al evento, condición o circunstancia a partir de la cual se genera una situación de discapacidad en la persona, considerando la interacción entre sus condiciones de salud y las barreras contextuales, actitudinales y ambientales.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-pertenencia-sistema-nacional-servicios-salud-vs.html"
+                  title="ValueSet/eis-pertenencia-sistema-nacional-servicios-salud-vs">
+                  <span title="ValueSet/eis-pertenencia-sistema-nacional-servicios-salud-vs">Pertenencia al Sistema Nacional de Servicios de Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>Los establecimientos públicos pertenecen a un Servicio de Salud y, por ello, se conside-ran parte del Sistema Nacional de Servicios de Salud. Los establecimientos privados y los de las Fuerzas Armadas, de Orden y Seguridad tienen una jurisdicción distinta y, por tanto, quedan fuera de dicho sistema.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-PrevisiondeSalud-VS.html"
+                  title="ValueSet/eis-PrevisiondeSalud-VS">
+                  <span title="ValueSet/eis-PrevisiondeSalud-VS">Previsión de Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>La previsión corresponde a la variable que identifica el sistema de aseguramiento de salud vigente al que se encuentra adscrita la persona, el cual define la cobertura para acciones de promoción, prevención, tratamiento y control de las enfermedades.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-provincias-vs.html"
+                  title="ValueSet/eis-provincias-vs">
+                  <span title="ValueSet/eis-provincias-vs">Provincias
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provincias</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-PueblosTribalesAfrodescendientes-VS.html"
+                  title="ValueSet/eis-PueblosTribalesAfrodescendientes-VS">
+                  <span title="ValueSet/eis-PueblosTribalesAfrodescendientes-VS">Pueblo Tribales o Afrodescendientes Chilenos
+</span>
+               </a>
+            </td>
+            <td>
+<p>Se entiende por pueblo tribal o afrodescendiente chileno al grupo humano que, teniendo nacionalidad chilena conforme a la Constitución Política de la República, comparte una historia, cultura, tradiciones y costumbres comunes, unidas por la conciencia de identidad y reconocimiento colectivo.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-PueblosIndigenasOriginarios-VS.html"
+                  title="ValueSet/eis-PueblosIndigenasOriginarios-VS">
+                  <span title="ValueSet/eis-PueblosIndigenasOriginarios-VS">Pueblos Indígenas u Originarios
+</span>
+               </a>
+            </td>
+            <td>
+<p>Los Pueblos Indígenas u Originarios en Chile corresponden a los descendientes de agrupaciones humanas que habitaban el territorio nacional en tiempos precolombinos, y que conservan manifestaciones culturales, sociales y étnicas propias, o parte de ellas, teniendo para estos pueblos la tierra un rol fundamental en su existencia y desarrollo cultural.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-regiones-vs.html" title="ValueSet/eis-regiones-vs">
+                  <span title="ValueSet/eis-regiones-vs">Regiones
+</span>
+               </a>
+            </td>
+            <td>
+<p>Regiones</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-religion-vs.html" title="ValueSet/eis-religion-vs">
+                  <span title="ValueSet/eis-religion-vs">Religiones y Cultos
+</span>
+               </a>
+            </td>
+            <td>
+<p>La religión o credo corresponde a un sistema de creencias y prácticas, de carácter individual o colectivo, relacionadas con lo que la persona considera sagrado o divino, y que se vinculan a su dimensión espiritual, existencial y cultural.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-seremi-vs.html" title="ValueSet/eis-seremi-vs">
+                  <span title="ValueSet/eis-seremi-vs">Seremi
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde a los códigos y valores asociados a cada Secretaría Regional Ministerial (SEREMI), utilizados en los sistemas de información en salud. La codificación de la SEREMI es coincidente con el código de la región, el cual prevalece para efectos de registro e interoperabilidad.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-servicios-salud-vs.html"
+                  title="ValueSet/eis-servicios-salud-vs">
+                  <span title="ValueSet/eis-servicios-salud-vs">Servicios de Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde a los códigos y valores asociados a los servicios de salud del país, utilizados para la identificación territorial y administrativa de la red asistencial en los sistemas de información en salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-SexoBiologicoVS.html" title="ValueSet/SexoBiologicoVS">
+                  <span title="ValueSet/SexoBiologicoVS">Sexo Biológico
+</span>
+               </a>
+            </td>
+            <td>
+<p>El sexo biológico corresponde a la determinación realizada mediante la aplicación de criterios biológicos y anatómicos, utilizados para clasificar a las personas como hombre o mujer al momento del nacimiento.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-SexoRegistralVS.html" title="ValueSet/SexoRegistralVS">
+                  <span title="ValueSet/SexoRegistralVS">Sexo Registral
+</span>
+               </a>
+            </td>
+            <td>
+<p>Reúne los códigos y valores relacionados con el sexo registral explicitado por el SRCeI</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-tipo-identificador-vs.html"
+                  title="ValueSet/eis-tipo-identificador-vs">
+                  <span title="ValueSet/eis-tipo-identificador-vs">Tipo de Identificador
+</span>
+               </a>
+            </td>
+            <td>
+<p>Define el tipo de documento de identificación del usuario, paciente o prestador de salud individual</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-tipo-prestador-vs.html"
+                  title="ValueSet/eis-tipo-prestador-vs">
+                  <span title="ValueSet/eis-tipo-prestador-vs">Tipo de Prestador
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo de Prestador</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-tipo-via-vs.html" title="ValueSet/eis-tipo-via-vs">
+                  <span title="ValueSet/eis-tipo-via-vs">Tipo de Vía
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al tipo o clasificación de calle.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-tipo-proceso-asistencial-VS.html"
+                  title="ValueSet/eis-tipo-proceso-asistencial-VS">
+                  <span title="ValueSet/eis-tipo-proceso-asistencial-VS">Tipo de proceso asistencial
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo de proceso asistencial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-tipo-especifico-prestador-vs.html"
+                  title="ValueSet/eis-tipo-especifico-prestador-vs">
+                  <span title="ValueSet/eis-tipo-especifico-prestador-vs">Tipo específico de prestador
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo específico de prestador</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-tramos-fonasa-vs.html"
+                  title="ValueSet/eis-tramos-fonasa-vs">
+                  <span title="ValueSet/eis-tramos-fonasa-vs">Tramos FONASA
+</span>
+               </a>
+            </td>
+            <td>
+<p>Los tramos FONASA corresponden a la clasificación que realiza el Fondo Nacional de Salud (FONASA) en función del nivel de ingreso mensual que percibe la persona, la cual determina el acceso a beneficios, copagos y modalidades de atención dentro del Seguro Público de Salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="ValueSet-eis-titulo-profesional-vs.html"
+                  title="ValueSet/eis-titulo-profesional-vs">
+                  <span title="ValueSet/eis-titulo-profesional-vs">Título Profesional
+</span>
+               </a>
+            </td>
+            <td>
+<p>El título profesional corresponde al documento oficial que acredita que una persona ha completado un programa formal de estudios y ha aprobado las evaluaciones, pruebas o exámenes requeridos para el ejercicio de una determinada profesión, certificando las competencias generales, científicas y técnicas necesarias para su adecuado desempeño profesional.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+   <a name="5"> </a>
+   <h3>Terminología: Sistemas de códigos </h3>
+    <p>Definen los nuevos sistemas de códigos utilizados por los sistemas conformes a esta guía de implantación.</p>
+<table class="grid">
+      <col style="width:20%"/>
+      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-establecimientoscodigodeis-CS.html"
+                  title="CodeSystem/eis-establecimientoscodigodeis-CS">
+                  <span title="CodeSystem/eis-establecimientoscodigodeis-CS">Codigo DEIS
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código único el cual permite reconocer de forma inequívoca a cada prestador institucional.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-comunas-cs.html" title="CodeSystem/eis-comunas-cs">
+                  <span title="CodeSystem/eis-comunas-cs">Comunas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código de comunas</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-CondiciondelaActividadLaboral-CS.html"
+                  title="CodeSystem/eis-CondiciondelaActividadLaboral-CS">
+                  <span title="CodeSystem/eis-CondiciondelaActividadLaboral-CS">Condicion de la Actividad Laboral
+</span>
+               </a>
+            </td>
+            <td>
+<p>La condición de la actividad corresponde a la relación que mantiene la persona con el trabajo al momento del registro, y se vincula con su ciclo de vida laboral, permitiendo identificar su situación de actividad económica.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-consultaclinica-cs.html"
+                  title="CodeSystem/eis-consultaclinica-cs">
+                  <span title="CodeSystem/eis-consultaclinica-cs">Consulta clínica
+</span>
+               </a>
+            </td>
+            <td>
+<p>Consulta clínica</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-paises-cs.html" title="CodeSystem/eis-paises-cs">
+                  <span title="CodeSystem/eis-paises-cs">Códigos de Países
+</span>
+               </a>
+            </td>
+            <td>
+<p>Códigos de Países</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-especialidades-bioquimicas-cs.html"
+                  title="CodeSystem/eis-especialidades-bioquimicas-cs">
+                  <span title="CodeSystem/eis-especialidades-bioquimicas-cs">Especialidades y Subespecialidades Farmacéuticas o Químico Farmacéuticas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al conjunto de códigos y valores asociados a las especialidades y subespecialidades bioquímicas, que permiten identificar el ámbito específico de desempeño profesional del prestador individual del área de la bioquímica en el sistema de salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-especialidades-farmaceuticas-cs.html"
+                  title="CodeSystem/eis-especialidades-farmaceuticas-cs">
+                  <span title="CodeSystem/eis-especialidades-farmaceuticas-cs">Especialidades y Subespecialidades Farmacéuticas o Químico Farmacéuticas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al conjunto de códigos y valores asociados a las especialidades y subespecialidades farmacéuticas o químico-farmacéuticas, que permiten identificar y registrar el ámbito específico de desempeño profesional del prestador individual del área farmacéutica.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-EspecialidadesySubespecialidadesMedicas-CS.html"
+                  title="CodeSystem/eis-EspecialidadesySubespecialidadesMedicas-CS">
+                  <span title="CodeSystem/eis-EspecialidadesySubespecialidadesMedicas-CS">Especialidades y Subespecialidades Medicas
+</span>
+               </a>
+            </td>
+            <td>
+<p>La certificación de especialidades y subespecialidades médicas corresponden al proceso mediante el cual se reconoce oficialmente que un prestador individual de salud posee y domina un conjunto de conocimientos, competencias y experiencias específicas, relevantes para el ejercicio profesional en un ámbito determinado de la atención de salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-especialidades-odontologicas-cs.html"
+                  title="CodeSystem/eis-especialidades-odontologicas-cs">
+                  <span title="CodeSystem/eis-especialidades-odontologicas-cs">Especialidades y Subespecialidades Odontológicas
+</span>
+               </a>
+            </td>
+            <td>
+<p>La certificación de especialidades y subespecialidades odontológicas corresponde al proceso mediante el cual se reconoce oficialmente que un prestador individual del área odontológica posee los conocimientos, competencias y experiencias específicas requeridas para el ejercicio profesional en un ámbito determinado de la atención odontológica.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-especialidades-enfermeria-cs.html"
+                  title="CodeSystem/eis-especialidades-enfermeria-cs">
+                  <span title="CodeSystem/eis-especialidades-enfermeria-cs">Especialidades y Subespecialidades de Enfermería
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al conjunto de códigos y valores asociados a las especialidades y subespecialidades de enfermería, que permiten identificar el ámbito específico de desempeño profesional del prestador individual del área de enfermería en el sistema de salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-establecimientos-nivel-complejidad-cs.html"
+                  title="CodeSystem/eis-establecimientos-nivel-complejidad-cs">
+                  <span title="CodeSystem/eis-establecimientos-nivel-complejidad-cs">Establecimientos según Nivel de Complejidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>El nivel de complejidad de los establecimientos que integran la Red Asistencial del Sistema Nacional de Servicios de Salud se determina conforme a lo establecido en el Reglamento Orgánico de los Servicios de Salud, considerando su infraestructura, capacidad resolutiva y tipo de prestaciones que otorgan.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-EstadoCivil-CS.html"
+                  title="CodeSystem/eis-EstadoCivil-CS">
+                  <span title="CodeSystem/eis-EstadoCivil-CS">Estado Civil
+</span>
+               </a>
+            </td>
+            <td>
+<p>El estado civil es la situación de un individuo jurídica de una persona dentro de la sociedad, determinada principalmente por sus relaciones de familia, que la habilita para ejercer determinados derechos y contraer obligaciones de carácter civil.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-GruposdeOcupaciones-CS.html"
+                  title="CodeSystem/eis-GruposdeOcupaciones-CS">
+                  <span title="CodeSystem/eis-GruposdeOcupaciones-CS">Grupos de Ocupaciones
+</span>
+               </a>
+            </td>
+            <td>
+<p>La ocupación corresponde al conjunto de tareas y funciones asociadas al empleo que la persona desempeña o ha desempeñado. Una persona puede estar vinculada a una ocupación a través de su empleo principal, un empleo secundario o un empleo desempeñado anteriormente.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-identidadgenero-cs.html"
+                  title="CodeSystem/eis-identidadgenero-cs">
+                  <span title="CodeSystem/eis-identidadgenero-cs">Identidad de Género
+</span>
+               </a>
+            </td>
+            <td>
+<p>De acuerdo con la Ley 21.120, la identidad de género se entiende como la convicción personal e interna de ser hombre, mujer u otra identidad de género, tal como la persona se percibe a sí misma. Esta puede o no corresponder con el sexo y nombre de pila consignadas en la inscripción de nacimiento.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-LeyesAtencionSaludCS.html"
+                  title="CodeSystem/LeyesAtencionSaludCS">
+                  <span title="CodeSystem/LeyesAtencionSaludCS">Leyes Relacionadas a la Atención en Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>Leyes que otorgan beneficio de salud por causas específicas y se relacionan con el seguro de salud general de la persona ya sea FONASA o ISAPRE.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-ModalidaddeAtencionFONASA-CS.html"
+                  title="CodeSystem/eis-ModalidaddeAtencionFONASA-CS">
+                  <span title="CodeSystem/eis-ModalidaddeAtencionFONASA-CS">Modalidad de Atención FONASA
+</span>
+               </a>
+            </td>
+            <td>
+<p>La modalidad de atención FONASA corresponde a la forma en que  una persona afiliada voluntariamente al Fondo Nacional de Salud (FONASA) accede a las prestaciones de salud, permitiéndole contar con los servicios y la protección financiera otorgada por el Seguro Público de Salud</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-modalidad-atencion-cs.html"
+                  title="CodeSystem/eis-modalidad-atencion-cs">
+                  <span title="CodeSystem/eis-modalidad-atencion-cs">Modalidad de atención
+</span>
+               </a>
+            </td>
+            <td>
+<p>Modalidad de atención</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-NiveldeDiscapacidad-CS.html"
+                  title="CodeSystem/eis-NiveldeDiscapacidad-CS">
+                  <span title="CodeSystem/eis-NiveldeDiscapacidad-CS">Nivel de Discapacidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>Las personas en situación de discapacidad son aquellas que, en relación con condiciones de salud de carácter físico, psíquico, intelectual, sensorial u otras, y al interactuar con diversas barreras contextuales, actitudinales y ambientales, presentan restricciones en su participación plena y efectiva en la sociedad, en igualdad de condiciones con las demás personas.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-NiveldeInstruccion-CS.html"
+                  title="CodeSystem/eis-NiveldeInstruccion-CS">
+                  <span title="CodeSystem/eis-NiveldeInstruccion-CS">Nivel de Instrucción
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código del último nivel aprobado</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-OcupacionesDesagregadas-CS.html"
+                  title="CodeSystem/eis-OcupacionesDesagregadas-CS">
+                  <span title="CodeSystem/eis-OcupacionesDesagregadas-CS">Ocupaciones Desagregadas
+</span>
+               </a>
+            </td>
+            <td>
+<p>Código asociados a el detalle de las ocupaciones de un paciente</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-OrigendeDiscapacidad-CS.html"
+                  title="CodeSystem/eis-OrigendeDiscapacidad-CS">
+                  <span title="CodeSystem/eis-OrigendeDiscapacidad-CS">Origen de Discapacidad
+</span>
+               </a>
+            </td>
+            <td>
+<p>El origen de la discapacidad corresponde al evento, condición o circunstancia a partir de la cual se genera una situación de discapacidad en la persona, considerando la interacción entre sus condiciones de salud y las barreras contextuales, actitudinales y ambientales.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-pertenencia-sistema-nacional-servicios-salud-cs.html"
+                  title="CodeSystem/eis-pertenencia-sistema-nacional-servicios-salud-cs">
+                  <span title="CodeSystem/eis-pertenencia-sistema-nacional-servicios-salud-cs">Pertenencia al Sistema Nacional de Servicios de Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>Los establecimientos públicos pertenecen a un Servicio de Salud y, por ello, se conside-ran parte del Sistema Nacional de Servicios de Salud. Los establecimientos privados y los de las Fuerzas Armadas, de Orden y Seguridad tienen una jurisdicción distinta y, por tanto, quedan fuera de dicho sistema.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-PrevisiondeSalud-CS.html"
+                  title="CodeSystem/eis-PrevisiondeSalud-CS">
+                  <span title="CodeSystem/eis-PrevisiondeSalud-CS">Previsión de Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>La previsión corresponde a la variable que identifica el sistema de aseguramiento de salud vigente al que se encuentra adscrita la persona, el cual define la cobertura para acciones de promoción, prevención, tratamiento y control de las enfermedades.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-provincias-cs.html"
+                  title="CodeSystem/eis-provincias-cs">
+                  <span title="CodeSystem/eis-provincias-cs">Provincias
+</span>
+               </a>
+            </td>
+            <td>
+<p>Provincias</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-PueblosTribalesAfrodescendientes-CS.html"
+                  title="CodeSystem/eis-PueblosTribalesAfrodescendientes-CS">
+                  <span title="CodeSystem/eis-PueblosTribalesAfrodescendientes-CS">Pueblo Tribales o Afrodescendientes Chilenos
+</span>
+               </a>
+            </td>
+            <td>
+<p>Se entiende por pueblo tribal o afrodescendiente chileno al grupo humano que, teniendo nacionalidad chilena conforme a la Constitución Política de la República, comparte una historia, cultura, tradiciones y costumbres comunes, unidas por la conciencia de identidad y reconocimiento colectivo.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-PueblosIndigenasOriginarios-CS.html"
+                  title="CodeSystem/eis-PueblosIndigenasOriginarios-CS">
+                  <span title="CodeSystem/eis-PueblosIndigenasOriginarios-CS">Pueblos Indígenas u Originarios
+</span>
+               </a>
+            </td>
+            <td>
+<p>Los Pueblos Indígenas u Originarios en Chile corresponden a los descendientes de agrupaciones humanas que habitaban el territorio nacional en tiempos precolombinos, y que conservan manifestaciones culturales, sociales y étnicas propias, o parte de ellas, teniendo para estos pueblos la tierra un rol fundamental en su existencia y desarrollo cultural.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-regiones-cs.html"
+                  title="CodeSystem/eis-regiones-cs">
+                  <span title="CodeSystem/eis-regiones-cs">Regiones
+</span>
+               </a>
+            </td>
+            <td>
+<p>Regiones</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-religion-cs.html"
+                  title="CodeSystem/eis-religion-cs">
+                  <span title="CodeSystem/eis-religion-cs">Religiones y Cultos
+</span>
+               </a>
+            </td>
+            <td>
+<p>La religión o credo corresponde a un sistema de creencias y prácticas, de carácter individual o colectivo, relacionadas con lo que la persona considera sagrado o divino, y que se vinculan a su dimensión espiritual, existencial y cultural.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-seremi-cs.html" title="CodeSystem/eis-seremi-cs">
+                  <span title="CodeSystem/eis-seremi-cs">Seremi
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde a los códigos y valores asociados a cada Secretaría Regional Ministerial (SEREMI), utilizados en los sistemas de información en salud. La codificación de la SEREMI es coincidente con el código de la región, el cual prevalece para efectos de registro e interoperabilidad.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-servicios-salud-cs.html"
+                  title="CodeSystem/eis-servicios-salud-cs">
+                  <span title="CodeSystem/eis-servicios-salud-cs">Servicios de Salud
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde a los códigos y valores asociados a los servicios de salud del país, utilizados para la identificación territorial y administrativa de la red asistencial en los sistemas de información en salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-SexoBiologico-CS.html"
+                  title="CodeSystem/eis-SexoBiologico-CS">
+                  <span title="CodeSystem/eis-SexoBiologico-CS">Sexo Biológico
+</span>
+               </a>
+            </td>
+            <td>
+<p>El sexo biológico corresponde a la determinación realizada mediante la aplicación de criterios biológicos y anatómicos, utilizados para clasificar a las personas como hombre o mujer al momento del nacimiento.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-SexoRegistral-CS.html"
+                  title="CodeSystem/eis-SexoRegistral-CS">
+                  <span title="CodeSystem/eis-SexoRegistral-CS">Sexo Registral
+</span>
+               </a>
+            </td>
+            <td>
+<p>Reúne los códigos y valores relacionados con el sexo registral explicitado por el SRCeI</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-tipo-identificador-cs.html"
+                  title="CodeSystem/eis-tipo-identificador-cs">
+                  <span title="CodeSystem/eis-tipo-identificador-cs">Tipo de Identificador
+</span>
+               </a>
+            </td>
+            <td>
+<p>Define el tipo de documento de identificación del usuario, paciente o prestador de salud individual</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-tipo-prestador-cs.html"
+                  title="CodeSystem/eis-tipo-prestador-cs">
+                  <span title="CodeSystem/eis-tipo-prestador-cs">Tipo de Prestador
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo de Prestador</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-tipo-via-cs.html"
+                  title="CodeSystem/eis-tipo-via-cs">
+                  <span title="CodeSystem/eis-tipo-via-cs">Tipo de Vía
+</span>
+               </a>
+            </td>
+            <td>
+<p>Corresponde al tipo o clasificación de calle.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-tipo-proceso-asistencial-CS.html"
+                  title="CodeSystem/eis-tipo-proceso-asistencial-CS">
+                  <span title="CodeSystem/eis-tipo-proceso-asistencial-CS">Tipo de proceso asistencial
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo de proceso asistencial</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-tipo-especifico-prestador-cs.html"
+                  title="CodeSystem/eis-tipo-especifico-prestador-cs">
+                  <span title="CodeSystem/eis-tipo-especifico-prestador-cs">Tipo específico de prestador
+</span>
+               </a>
+            </td>
+            <td>
+<p>Tipo específico de prestador</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-tramos-fonasa-cs.html"
+                  title="CodeSystem/eis-tramos-fonasa-cs">
+                  <span title="CodeSystem/eis-tramos-fonasa-cs">Tramos FONASA
+</span>
+               </a>
+            </td>
+            <td>
+<p>Los tramos FONASA corresponden a la clasificación que realiza el Fondo Nacional de Salud (FONASA) en función del nivel de ingreso mensual que percibe la persona, la cual determina el acceso a beneficios, copagos y modalidades de atención dentro del Seguro Público de Salud.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-eis-titulo-profesional-cs.html"
+                  title="CodeSystem/eis-titulo-profesional-cs">
+                  <span title="CodeSystem/eis-titulo-profesional-cs">Título Profesional
+</span>
+               </a>
+            </td>
+            <td>
+<p>El título profesional corresponde al documento oficial que acredita que una persona ha completado un programa formal de estudios y ha aprobado las evaluaciones, pruebas o exámenes requeridos para el ejercicio de una determinada profesión, certificando las competencias generales, científicas y técnicas necesarias para su adecuado desempeño profesional.</p>
+</td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+. <a style="color:var(--footer-hyperlink-text-color)" href="https://interoperabilidad.minsal.cl">Unidad de Interoperabilidad - MINSAL</a>.  
+          Paquete hl7.fhir.cl.minsal.eis#1.0.0 basado en <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generado <span title="Thu, Dec 3, 2026 10:06-0300">2026-12-03</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+             Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Tabla de contenidos</a> |
+<a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">Reporte QA</a> |
+<a style="color: var(--footer-hyperlink-text-color)" target="_blank" href="https://interoperabilidad.minsal.cl/fhir/ig/eis/history.html">Historial de versiones</a>
+
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

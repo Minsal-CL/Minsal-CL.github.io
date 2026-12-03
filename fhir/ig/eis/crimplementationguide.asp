@@ -16,15 +16,15 @@
   else if (s.indexOf("html") == -1) 
     Response.Redirect("https://interoperabilidad.minsal.cl/fhir/ig/eis/ImplementationGuide-"+id+".xml");
   else if (id == "hl7.fhir.cl.minsal.eis")
-    Response.Redirect("https://interoperabilidad.minsal.cl/fhir/ig/eis/0.2.0/index.html");
+    Response.Redirect("https://interoperabilidad.minsal.cl/fhir/ig/eis/1.0.0/index.html");
   else if (id == "index")
     Response.Redirect("https://interoperabilidad.minsal.cl/fhir/ig/eis/ImplementationGuide.html");
 
 %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <body>
-Internal Error - unknown id <%= Request.QueryString("id") %> (from .minsal.eis#0.2.0-milestone\output\crimplementationguide.asp) .
+Internal Error - unknown id <%= Request.QueryString("id") %> (from \eis\crimplementationguide.asp) .
 </body>
 </html>
