@@ -1,0 +1,176 @@
+// =============================================================
+// CONECTATÓN 2027  (conectaton-2027/index.md, layout: portal)
+// Usa la base del portal (.wrap, .band, .kicker, .btn) y agrega
+// solo lo propio del evento: franja de fecha turquesa, red de
+// sistemas, tracks, calendario, formulario y preguntas.
+// Los tamaños de h1/h2/h3 no se fijan aquí: el tema los define
+// con !important, igual que en el resto del portal.
+// =============================================================
+
+.portal .cx {
+  --cx-tq:   #40c4c0;
+  --cx-tq-dk:#1f8f8b;
+  --cx-navy: #143882;
+}
+
+// --- Enlace destacado en el menú (highlight: true en portal_nav.yml)
+.pnav__links a.pnav__hl,
+.mn-header__nav a.mn-nav-hl {
+  display: inline-flex; align-items: center; gap: .4rem;
+  color: #0d5f5c; background: rgba(64, 196, 192, .16);
+  box-shadow: inset 0 0 0 1px rgba(31, 143, 139, .45);
+  font-weight: 640; margin-inline: .3rem;
+}
+.pnav__links a.pnav__hl::before,
+.mn-header__nav a.mn-nav-hl::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: #40c4c0; flex: none;
+}
+.pnav__links a.pnav__hl:hover,
+.mn-header__nav a.mn-nav-hl:hover { color: #0d5f5c; background: rgba(64, 196, 192, .28); }
+.pnav__links a.pnav__hl[aria-current="page"],
+.mn-header__nav a.mn-nav-hl[aria-current="page"] { color: #fff; background: #1f8f8b; box-shadow: none; }
+.pnav__links a.pnav__hl[aria-current="page"]::before,
+.mn-header__nav a.mn-nav-hl[aria-current="page"]::before { background: #fff; }
+
+// --- Hero -----------------------------------------------------
+.portal .cx-hero {
+  background:
+    radial-gradient(48rem 36rem at 90% -10%, var(--p-blue-tint), transparent 60%),
+    linear-gradient(180deg, #fff, var(--p-tint));
+  border-bottom: 1px solid var(--p-line-soft);
+}
+.portal .cx-hero__grid {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: stretch;
+}
+.portal .cx-tab {
+  background: var(--cx-tq); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: .15rem; padding: 1.5rem .75rem 1.75rem; text-align: center;
+}
+.portal .cx-tab__std {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 1.35rem; letter-spacing: .08em; margin-bottom: auto; font-weight: 500;
+}
+.portal .cx-tab__d { font-size: 3.6rem; font-weight: 300; line-height: .95; }
+.portal .cx-tab__plus { font-size: 1.6rem; font-weight: 300; line-height: 1; }
+.portal .cx-tab__m { font-size: 1.6rem; font-weight: 600; letter-spacing: .06em; margin-top: .4rem; }
+.portal .cx-tab__y { font-size: 1.3rem; font-weight: 300; }
+
+.portal .cx-hero__copy {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+}
+.portal .cx-hero__copy h1 { line-height: 1.06; letter-spacing: -0.03em; }
+.portal .cx-hero__copy .page-hero__lead { margin: 0; }
+.portal .cx-facts { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .92rem; color: var(--p-muted); margin: 0; }
+.portal .cx-facts b { color: var(--p-ink); }
+
+.portal .cx-net { position: relative; min-height: 24rem; }
+.portal .cx-net > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portal .cx-net text { paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+
+// --- Qué es ---------------------------------------------------
+// El ícono reemplaza la barra azul que .cap pone sobre el título.
+.portal .cx .cap h3::before { display: none; }
+.portal .cx-ico {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: rgba(64, 196, 192, .18);
+  display: grid; place-items: center; margin-bottom: .8rem;
+}
+.portal .cx-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--cx-tq-dk); stroke-width: 2; stroke-linecap: round; }
+
+// --- Tracks ---------------------------------------------------
+.portal .cx-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.portal .cx-track {
+  border: 1px solid var(--p-line); border-radius: var(--p-radius);
+  background: #fff; box-shadow: var(--p-shadow-sm);
+  padding: 1.75rem; display: flex; flex-direction: column; gap: .75rem;
+  border-top: 4px solid var(--cx-tq);
+}
+.portal .cx-track__quote { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--cx-navy); }
+.portal .cx-track ul { margin: 0; padding-left: 1.2rem; }
+.portal .cx-track li { margin: .25rem 0; }
+.portal .cx-note { margin: 0; font-size: .88rem; color: var(--p-muted); }
+
+// --- Quiénes participan ----------------------------------------
+.portal .cx-who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.portal .cx-who > div { border-top: 3px solid var(--cx-tq); padding-top: .9rem; }
+.portal .cx-who p { margin: .4rem 0 0; font-size: .94rem; color: var(--p-muted); }
+
+// --- Calendario -----------------------------------------------
+.portal .cx-cal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem; align-items: start; }
+.portal .cx-steps { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--p-line); }
+.portal .cx-steps li {
+  display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem;
+  padding: .6rem 0 .6rem 1.4rem; position: relative;
+}
+.portal .cx-steps li::before {
+  content: ""; position: absolute; left: -7px; top: 1.05rem;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--p-blue);
+}
+.portal .cx-steps li.is-hot::before { background: var(--cx-tq); border-color: var(--cx-tq); width: 16px; height: 16px; left: -9px; top: .95rem; }
+.portal .cx-steps__when { font-weight: 600; color: var(--p-ink); white-space: nowrap; }
+.portal .cx-steps li.is-hot .cx-steps__when,
+.portal .cx-steps li.is-hot strong { color: var(--cx-tq-dk); }
+.portal .cx-steps strong { display: block; color: var(--p-ink); font-weight: 600; }
+.portal .cx-steps span.cx-steps__sub { font-size: .9rem; color: var(--p-muted); }
+
+// --- Formulario -----------------------------------------------
+.portal .cx-formbox { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+.portal .cx-form {
+  background: #fff; border: 1px solid var(--p-line); border-radius: var(--p-radius);
+  box-shadow: var(--p-shadow-sm); padding: 1.75rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+}
+.portal .cx-form .is-full { grid-column: 1 / -1; }
+.portal .cx-form label { display: flex; flex-direction: column; gap: .35rem; font-weight: 600; font-size: .92rem; color: var(--p-ink); }
+.portal .cx-form :is(input, select, textarea) {
+  font: inherit; font-weight: 400; padding: .65rem .75rem;
+  border: 1px solid var(--p-line); border-radius: var(--p-radius-sm);
+  background: #fff; color: var(--p-body); width: 100%;
+}
+.portal .cx-form textarea { resize: vertical; }
+.portal .cx-form :is(input, select, textarea):focus { outline: 2px solid var(--p-blue); outline-offset: 1px; border-color: var(--p-blue); }
+.portal .cx-form__msg { grid-column: 1 / -1; margin: 0; padding: .85rem 1rem; border-radius: var(--p-radius-sm); background: var(--p-blue-tint); color: var(--p-ink); font-weight: 600; }
+
+// --- Preguntas frecuentes ---------------------------------------
+.portal .cx-faq details { border-bottom: 1px solid var(--p-line); padding: 1rem 0; }
+.portal .cx-faq summary { cursor: pointer; font-weight: 640; color: var(--p-ink); font-size: 1.05rem; }
+.portal .cx-faq p { margin: .6rem 0 0; color: var(--p-muted); max-width: 70ch; }
+
+// --- Cierre ---------------------------------------------------
+.portal .cx-cta { background: var(--cx-navy); color: #d3dbec; }
+.portal .cx-cta .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
+.portal .cx-cta h2 { color: #fff; }
+.portal .cx-cta p { margin: .4rem 0 0; }
+.portal .cx-cta .btn { background: var(--cx-tq); color: #0d1b3d; }
+.portal .cx-cta .btn:hover { background: #fff; }
+
+// --- Responsivo -----------------------------------------------
+@media (max-width: 62rem) {
+  .portal .cx-hero__grid { grid-template-columns: 8rem minmax(0, 1fr); }
+  .portal .cx-net { grid-column: 1 / -1; min-height: 20rem; margin-bottom: 1.5rem; }
+  .portal .cx-who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .portal .cx-tracks, .portal .cx-cal, .portal .cx-formbox { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 38rem) {
+  .portal .cx-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .portal .cx-tab { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .9rem 1rem; }
+  .portal .cx-tab__std { writing-mode: horizontal-tb; transform: none; width: 100%; margin: 0; font-size: 1rem; }
+  .portal .cx-tab__d { font-size: 2.4rem; }
+  .portal .cx-tab__m { margin: 0; }
+  .portal .cx-hero__copy { padding-block: 1.75rem .5rem; }
+  .portal .cx-net { min-height: 17rem; }
+  .portal .cx-who { grid-template-columns: minmax(0, 1fr); }
+  .portal .cx-form { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+  .portal .cx-steps li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal .cx-net .cx-pulse { display: none; }
+}

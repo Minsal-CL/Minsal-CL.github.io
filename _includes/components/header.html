@@ -35,7 +35,7 @@ Usa la misma navegación que el portal para dar continuidad. Sticky.
           </div>
         </details>
         {%- else -%}
-        <a href="{{ item.url | relative_url }}"
+        <a href="{{ item.url | relative_url }}"{% if item.highlight %} class="mn-nav-hl"{% endif %}
            {% if page.url contains item.match %}aria-current="page"{% endif %}>{{ item.label }}</a>
         {%- endif -%}
       {%- endunless -%}
