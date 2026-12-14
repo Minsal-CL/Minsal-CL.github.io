@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ImplementationGuide xmlns="http://hl7.org/fhir">
+  <id value="hl7.fhir.cl.minsal.mhd"/>
+  <language value="es"/>
+  <text>
+    <status value="generated"/><div xml:lang="es" xmlns="http://www.w3.org/1999/xhtml" lang="es"><p class="res-header-id"><b>Generated Narrative: GuiaDeImplementacion hl7.fhir.cl.minsal.mhd</b></p><a name="hl7.fhir.cl.minsal.mhd"> </a><a name="hchl7.fhir.cl.minsal.mhd"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: es</p></div><h2>MHDMinsal</h2><p>The official URL for this implementation guide is: </p><pre>https://interoperabilidad.minsal.cl/fhir/ig/mhd/ImplementationGuide/hl7.fhir.cl.minsal.mhd</pre><div><p>Perfil IHE Mobile access to Health Documents (MHD) transversal de MINSAL: define los elementos comunes a todo documento clínico publicado en el Bus de Interoperabilidad (ITI-65/67/68), para que las guías de dominio (Laboratorio, Imagenología, etc.) lo extiendan agregando su tipo de documento y contenido específico. Define el perfil de DocumentReference y los del envío ITI-65 (Provide Bundle y SubmissionSet), ilustrados con ejemplos de laboratorio e imagenología.</p>
+</div></div>
+  </text>
+  <url value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/ImplementationGuide/hl7.fhir.cl.minsal.mhd"/>
+  <version value="0.3.1"/>
+  <name value="MHDMinsal"/>
+  <title value="Guía de Implementación FHIR - Perfil MHD Nacional MINSAL"/>
+  <status value="draft"/>
+  <date value="2026-12-14T10:52:28-03:00"/>
+  <publisher value="Unidad de Interoperabilidad - MINSAL"/>
+  <contact>
+    <name value="Unidad de Interoperabilidad - MINSAL"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://interoperabilidad.minsal.cl"/>
+    </telecom>
+  </contact>
+  <description value="Perfil IHE Mobile access to Health Documents (MHD) transversal de MINSAL: define los elementos comunes a todo documento clínico publicado en el Bus de Interoperabilidad (ITI-65/67/68), para que las guías de dominio (Laboratorio, Imagenología, etc.) lo extiendan agregando su tipo de documento y contenido específico. Define el perfil de DocumentReference y los del envío ITI-65 (Provide Bundle y SubmissionSet), ilustrados con ejemplos de laboratorio e imagenología."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="CL"/>
+      <display value="Chile"/>
+    </coding>
+  </jurisdiction>
+  <packageId value="hl7.fhir.cl.minsal.mhd"/>
+  <license value="CC0-1.0"/>
+  <fhirVersion value="4.0.1"/>
+  <dependsOn id="hl7tx">
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
+      <valueMarkdown value="Automatically added as a dependency - all IGs depend on HL7 Terminology"/>
+    </extension>
+    <uri value="http://terminology.hl7.org/ImplementationGuide/hl7.terminology"/>
+    <packageId value="hl7.terminology.r4"/>
+    <version value="7.5.0"/>
+  </dependsOn>
+  <dependsOn id="hl7ext">
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
+      <valueMarkdown value="Automatically added as a dependency - all IGs depend on the HL7 Extension Pack"/>
+    </extension>
+    <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
+    <packageId value="hl7.fhir.uv.extensions.r4"/>
+    <version value="5.4.1"/>
+  </dependsOn>
+  <dependsOn id="ihe_iti_mhd">
+    <uri value="https://profiles.ihe.net/ITI/MHD/ImplementationGuide/ihe.iti.mhd"/>
+    <packageId value="ihe.iti.mhd"/>
+    <version value="4.2.5"/>
+  </dependsOn>
+  <dependsOn id="ihe_iti_balp">
+    <uri value="https://profiles.ihe.net/ITI/BALP/ImplementationGuide/ihe.iti.balp"/>
+    <packageId value="ihe.iti.balp"/>
+    <version value="1.1.4"/>
+  </dependsOn>
+  <dependsOn id="ihe_iti_pixm">
+    <uri value="https://profiles.ihe.net/ITI/PIXm/ImplementationGuide/ihe.iti.pixm"/>
+    <packageId value="ihe.iti.pixm"/>
+    <version value="3.1.0"/>
+  </dependsOn>
+  <dependsOn id="ihe_iti_pdqm">
+    <uri value="https://profiles.ihe.net/ITI/PDQm/ImplementationGuide/ihe.iti.pdqm"/>
+    <packageId value="ihe.iti.pdqm"/>
+    <version value="3.2.0"/>
+  </dependsOn>
+  <dependsOn id="hl7_fhir_uv_tools_r4">
+    <uri value="http://hl7.org/fhir/tools/ImplementationGuide/hl7.fhir.uv.tools"/>
+    <packageId value="hl7.fhir.uv.tools.r4"/>
+    <version value="1.3.0"/>
+  </dependsOn>
+  <dependsOn id="hl7_fhir_cl_clcore">
+    <uri value="https://hl7chile.cl/fhir/ig/clcore/ImplementationGuide/hl7.fhir.cl.clcore"/>
+    <packageId value="hl7.fhir.cl.clcore"/>
+    <version value="1.9.4"/>
+  </dependsOn>
+  <definition>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="copyrightyear"/>
+      </extension>
+      <extension url="value">
+        <valueString value="2026+"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="releaselabel"/>
+      </extension>
+      <extension url="value">
+        <valueString value="ci-build"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="autoload-resources"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-liquid"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template/liquid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-liquid"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/liquid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-qa"/>
+      </extension>
+      <extension url="value">
+        <valueString value="temp/qa"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-temp"/>
+      </extension>
+      <extension url="value">
+        <valueString value="temp/pages"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-output"/>
+      </extension>
+      <extension url="value">
+        <valueString value="output"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-suppressed-warnings"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/ignoreWarnings.txt"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-history"/>
+      </extension>
+      <extension url="value">
+        <valueString value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/history.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="template-html"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template-page.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="template-md"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template-page-md.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-contact"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-context"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-copyright"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-jurisdiction"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-license"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-publisher"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-version"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-wg"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="active-tables"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="fmm-definition"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://hl7.org/fhir/versions.html#maturity"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="propagate-status"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="excludelogbinaryformat"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="tabbed-snapshots"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/MinsalProvideBundleMhd"/>
+      </reference>
+      <name value="Bundle de publicación de documentos MINSAL (ITI-65, IHE MHD Comprehensive)"/>
+      <description value="Bundle de ITI-65. Hereda IHE.MHD.Comprehensive.ProvideBundle: una entrada SubmissionSet 1..1 (perfil `MinsalSubmissionSetMhd`) y entradas DocumentReference 0..* (perfil `MinsalDocumentReferenceMhd`). El documento nuevo de un reemplazo y el PATCH del documento anterior viajan en este mismo Bundle."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/CapabilityStatementNodoCentralMhd"/>
+      </reference>
+      <name value="CapabilityStatement del nodo central (índice nacional) MHD"/>
+      <description value="Describe las capacidades del nodo central de MINSAL para las transacciones IHE MHD de la fase 1 (modelo mediado, ver Arquitectura y flujos): responde búsquedas y recuperaciones de documentos (actuando como Document Responder) y recibe publicaciones de los nodos custodios (actuando como Document Recipient). Verifica el paciente de cada publicación contra el MPI nacional (actuando como consumidor PIXm, ITI-83). No declara interacciones propias: importa los CapabilityStatement oficiales de IHE MHD y PIXm que ya las definen, para no duplicar ni arriesgar que se desalineen de la especificación."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Organization"/>
+      </extension>
+      <reference>
+        <reference value="Organization/CentroImagenologiaEjemploMhd"/>
+      </reference>
+      <name value="Centro de imagenología de ejemplo (transversal, sin perfilar)"/>
+      <description value="Organización base FHIR R4, sin perfil, usada como `custodian` (nodo custodio) en el ejemplo de imagenología."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/EntradaInformeLaboratorioEjemploMhd"/>
+      </reference>
+      <name value="Entrada de un informe de laboratorio desde el sistema de origen (JSON, sin HL7 v2)"/>
+      <description value="Ejemplo de la entrada JSON de un LIS que ya produce FHIR y no tiene HL7 v2: envía este `DocumentReference` con el contenido inline (`content.attachment.data`), con `hash`/`size` ya calculados por el propio sistema de origen, directamente a su nodo (`POST [nodo]/DocumentReference`). Al recibirlo, el nodo verifica al paciente en el MPI, custodia el contenido y publica hacia el índice nacional por ITI-65 con el perfil `MinsalDocumentReferenceMhd` (forma almacenada, sin el contenido inline)."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalEntradaDocumentoMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/MinsalEntradaDocumentoMhd"/>
+      </reference>
+      <name value="Entrada del sistema de origen al nodo (MINSAL, JSON)"/>
+      <description value="Perfil para la entrada JSON de un documento clínico desde el sistema de origen (LIS, RIS, plataforma propia) hacia su nodo, cuando el origen ya produce FHIR/JSON y no tiene HL7 v2. El nodo receptor (kit del Servicio en el escenario B, o el nodo central en el escenario C) procesa este `DocumentReference` igual que procesaría un HL7 v2: verifica al paciente en el MPI (ITI-83/ITI-78), custodia el contenido y publica hacia el índice nacional con `MinsalDocumentReferenceMhd` por ITI-65. No reemplaza ITI-65 ni es una variante de publicación al índice; es la puerta de entrada previa, interna a cada nodo. El `masterIdentifier` de esta entrada identifica el envío dentro del nodo y no pasa a ser el del documento en el índice."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/ProvideBundleEjemploMhd"/>
+      </reference>
+      <name value="ITI-65: publicación de un informe de laboratorio nuevo"/>
+      <description value="Bundle de tipo transaction del ITI-65 que el nodo custodio envía al nodo central para publicar un documento nuevo: un SubmissionSet y un DocumentReference. No lleva Patient, Folders ni Binary."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalProvideBundleMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Organization"/>
+      </extension>
+      <reference>
+        <reference value="Organization/LaboratorioEjemploMhd"/>
+      </reference>
+      <name value="Laboratorio de ejemplo (transversal, sin perfilar)"/>
+      <description value="Organización base FHIR R4, sin perfil, usada como `custodian` (nodo custodio) en los ejemplos de laboratorio."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/MinsalSubmissionSetMhd"/>
+      </reference>
+      <name value="Lista SubmissionSet MINSAL (ITI-65, IHE MHD Comprehensive)"/>
+      <description value="Lista de tipo SubmissionSet que viaja en un ITI-65. Hereda IHE.MHD.Comprehensive.SubmissionSet. En un retiro o un reemplazo, List.note lleva quién lo pide (authorString) y el motivo (text)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/PacienteEjemploMhd"/>
+      </reference>
+      <name value="Paciente de ejemplo (transversal, sin perfilar)"/>
+      <description value="Paciente base FHIR R4, sin perfil CL-Core/NID, usado solo para ilustrar los ejemplos de este repo transversal. Las guías de dominio deben usar su propio perfil de paciente."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Practitioner"/>
+      </extension>
+      <reference>
+        <reference value="Practitioner/ProfesionalEjemploMhd"/>
+      </reference>
+      <name value="Profesional de ejemplo (transversal, sin perfilar)"/>
+      <description value="Profesional base FHIR R4, sin perfil, usado como `author` en los ejemplos de este repo transversal. Las guías de dominio deben usar su propio perfil de prestador."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/InformeLaboratorioReemplazoEjemploMhd"/>
+      </reference>
+      <name value="Reemplazo de un informe de laboratorio (depreca la versión anterior)"/>
+      <description value="Ejemplo de la nueva versión de un documento que reemplaza a `InformeLaboratorioEjemploMhd`. `status` sigue en `current` porque este documento es el vigente; la deprecación del anterior se expresa con `relatesTo.code = replaces` apuntando a su `id`. En la transacción real (ver sección Reemplazo y deprecación de un documento), este `DocumentReference` viaja junto con un `PATCH` que cambia el `status` del documento anterior a `superseded`."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalDocumentReferenceMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/InformeImagenologiaEjemploMhd"/>
+      </reference>
+      <name value="Referencia documental de un informe de imagenología (forma almacenada)"/>
+      <description value="Ejemplo orientado a imagenología: mismo perfil transversal que el ejemplo de laboratorio, cambiando `type`/`category` y el custodio. `type` usa LOINC 18748-4 'Diagnostic imaging study' (verificado como el código vigente para el tipo de documento de un informe de imágenes diagnósticas) y `category` usa v2-0074#RAD 'Radiology' (confirmado vigente; el código IMG del mismo CodeSystem está obsoleto)."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalDocumentReferenceMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/InformeLaboratorioEjemploMhd"/>
+      </reference>
+      <name value="Referencia documental de un informe de laboratorio (forma almacenada)"/>
+      <description value="Ejemplo orientado a laboratorio: mismo perfil transversal que el ejemplo de imagenología, cambiando `type`/`category` y el custodio. Representa la forma almacenada (ITI-67/68): el contenido se recupera por `content.attachment.url`, no viaja inline. Incluye `context.related` apuntando a `SolicitudEjemploMhd`, para ilustrar la trazabilidad hacia la solicitud de origen cuando esta viene codificada en un sistema distinto (ej. FONASA) del que usa el resultado (LOINC)."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalDocumentReferenceMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/InformeLaboratorioAtomizadoEjemploMhd"/>
+      </reference>
+      <name value="Referencia documental de un informe de laboratorio atomizado (Bundle documento FHIR)"/>
+      <description value="Ejemplo del modelo de contenido atomizado: `content.attachment.contentType` es `application/fhir+json` y la URL apunta a un Bundle documento FHIR (Composition + DiagnosticReport + Observation por resultado). Por regla de ITI-65, `hash` y `size` no se informan."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalDocumentReferenceMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/InformeImagenologiaBajoDemandaEjemploMhd"/>
+      </reference>
+      <name value="Referencia documental de un informe generado en cada consulta (On-Demand)"/>
+      <description value="Ejemplo de un documento cuyo contenido el sistema de origen genera en cada consulta, a partir de un registro cerrado, sin guardar el archivo. `content.attachment.hash` y `content.attachment.size` no se informan (On-Demand, ITI-65 sección 2:3.65.4.1.2.1). Cualquier corrección es un documento nuevo que lo reemplaza. La red registra en la auditoría el SHA-256 y el tamaño de cada entrega. `content.attachment.url` es la URL de recuperación del nodo central, nunca el enlace directo del proveedor."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalDocumentReferenceMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/MinsalDocumentReferenceMhd"/>
+      </reference>
+      <name value="Referencia documental MINSAL (IHE MHD, forma almacenada)"/>
+      <description value="Perfil transversal de DocumentReference (IHE MHD, perfil Comprehensive) para la forma almacenada y consultable de un documento clínico publicado en el Bus de Interoperabilidad: contiene los metadatos y la URL (`content.attachment.url`) desde la cual se recupera el contenido (transacciones ITI-67 y ITI-68). El contenido no va inline (`content.attachment.data` 0..0, heredado de IHE MHD Minimal). Las guías de dominio del portafolio (laboratorio, imagenología, etc.) heredan de este perfil y fijan lo específico de su documento; no reemplaza el perfil de dominio, lo complementa con la parte común a todas las guías."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="DocumentReference"/>
+      </extension>
+      <reference>
+        <reference value="DocumentReference/InformeLaboratorioPublicacionEjemploMhd"/>
+      </reference>
+      <name value="Referencia documental publicada en un ITI-65 (informe de laboratorio nuevo)"/>
+      <description value="DocumentReference de un informe de laboratorio nuevo, tal como viaja dentro del Bundle `ProvideBundleEjemploMhd`. Sin `relatesTo`: no reemplaza a otro documento. El nodo custodio genera el `masterIdentifier` y publica la URL del endpoint de recuperación del nodo central."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalDocumentReferenceMhd"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ServiceRequest"/>
+      </extension>
+      <reference>
+        <reference value="ServiceRequest/SolicitudEjemploMhd"/>
+      </reference>
+      <name value="Solicitud de examen de ejemplo (transversal, sin perfilar)"/>
+      <description value="Solicitud de origen del informe de laboratorio de ejemplo, codificada con el código de prestación FONASA del hemograma (no LOINC: la solicitud y el resultado no siempre comparten sistema de codificación). Existe para demostrar `context.related` en `InformeLaboratorioEjemploMhd`: el resultado atomizado puede traer varios códigos LOINC (uno por cada componente del hemograma) y aun así trazarse hacia esta única solicitud de origen."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="List"/>
+      </extension>
+      <reference>
+        <reference value="List/SubmissionSetEjemploMhd"/>
+      </reference>
+      <name value="SubmissionSet de la publicación de un informe de laboratorio"/>
+      <description value="Lista de tipo SubmissionSet del ITI-65 que publica `InformeLaboratorioPublicacionEjemploMhd`. Lleva `sourceId` (identifica al nodo que publica), el identificador único del envío, el paciente y la referencia al documento publicado."/>
+      <exampleCanonical value="https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalSubmissionSetMhd"/>
+    </resource>
+    <page>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
+        <valueUrl value="toc.html"/>
+      </extension>
+      <nameUrl value="toc.html"/>
+      <title value="Table of Contents"/>
+      <generation value="html"/>
+      <page>
+        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
+          <valueUrl value="index.html"/>
+        </extension>
+        <nameUrl value="index.html"/>
+        <title value="Inicio"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
+          <valueUrl value="arquitectura-y-flujos.html"/>
+        </extension>
+        <nameUrl value="arquitectura-y-flujos.html"/>
+        <title value="Arquitectura y flujos"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
+          <valueUrl value="historial-de-cambios.html"/>
+        </extension>
+        <nameUrl value="historial-de-cambios.html"/>
+        <title value="Historial de cambios"/>
+        <generation value="markdown"/>
+      </page>
+    </page>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/capabilities"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/examples"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/extensions"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/models"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/operations"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/profiles"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/resources"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/vocabulary"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/maps"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/testing"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/history"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="fsh-generated/resources"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="template/config"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="input/images"/>
+    </parameter>
+    <parameter>
+      <code value="path-tx-cache"/>
+      <value value="input-cache/txcache"/>
+    </parameter>
+  </definition>
+</ImplementationGuide>

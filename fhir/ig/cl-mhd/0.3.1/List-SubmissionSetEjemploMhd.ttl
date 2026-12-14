@@ -1,0 +1,85 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix loinc: <http://loinc.org/rdf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://interoperabilidad.minsal.cl/fhir/ig/mhd/List/SubmissionSetEjemploMhd> a fhir:List ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "SubmissionSetEjemploMhd"] ;
+  fhir:Resource.meta [
+     fhir:Meta.profile [
+       fhir:value "https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalSubmissionSetMhd" ;
+       fhir:index 0 ;
+       fhir:link <https://interoperabilidad.minsal.cl/fhir/ig/mhd/StructureDefinition/MinsalSubmissionSetMhd>
+     ], [
+       fhir:value "https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Comprehensive.SubmissionSet" ;
+       fhir:index 1 ;
+       fhir:link <https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.Comprehensive.SubmissionSet>
+     ]
+  ] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Lista SubmissionSetEjemploMhd</b></p><a name=\"SubmissionSetEjemploMhd\"> </a><a name=\"hcSubmissionSetEjemploMhd\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Perfils: <a href=\"StructureDefinition-MinsalSubmissionSetMhd.html\">Lista SubmissionSet MINSAL (ITI-65, IHE MHD Comprehensive)</a>, <a href=\"https://profiles.ihe.net/ITI/MHD/4.2.5/StructureDefinition-IHE.MHD.Comprehensive.SubmissionSet.html\">MHD SubmissionSet Comprehensive</a></p></div><table class=\"clstu\"><tr><td>Date: 2026-12-02 10:00:00-0300 </td><td>Mode: Working List </td><td>Status: Current </td><td>Code: SubmissionSet as a FHIR List </td></tr><tr><td>Asunto: <a href=\"Patient-PacienteEjemploMhd.html\">Paciente Ejemplo  Unknown, DoB Unknown ( RUN: 12345678-5 (use: official))</a></td></tr></table><table class=\"grid\"><tr style=\"backgound-color: #eeeeee\"><td><b>Items</b></td></tr><tr><td><a href=\"Bundle-ProvideBundleEjemploMhd.html#urn-uuid-aaaaaaaa-bbbb-cccc-dddd-e00111100002\">DocumentReference: masterIdentifier = OID:2.25.271828182845904523536028747135266249775; status = current; type = Reporte de laboratorio: Paciente:Punto temporal:Tipo:Documento:; category = Laboratory; date = 2026-12-02 10:00:00-0300; securityLabel = normal</a></td></tr></table></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index 0 ;
+     fhir:Extension.url [ fhir:value "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-sourceId" ] ;
+     fhir:Extension.valueIdentifier [
+       fhir:Identifier.value [ fhir:value "urn:oid:2.25.100000000000000000000000000000000001" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:Extension.url [ fhir:value "https://profiles.ihe.net/ITI/MHD/StructureDefinition/ihe-designationType" ] ;
+     fhir:Extension.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         a loinc:11502-2 ;
+         fhir:Coding.system [ fhir:value "http://loinc.org" ] ;
+         fhir:Coding.code [ fhir:value "11502-2" ]
+       ]
+     ]
+  ] ;
+  fhir:List.identifier [
+     fhir:index 0 ;
+     fhir:Identifier.use [ fhir:value "usual" ] ;
+     fhir:Identifier.type [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://profiles.ihe.net/ITI/MHD/CodeSystem/IHE.MHD.MHDIdentifierType" ] ;
+         fhir:Coding.code [ fhir:value "uniqueId" ]
+       ]
+     ] ;
+     fhir:Identifier.system [ fhir:value "urn:ietf:rfc:3986" ] ;
+     fhir:Identifier.value [ fhir:value "urn:oid:2.25.314159265358979323846264338327950288419" ]
+  ] ;
+  fhir:List.status [ fhir:value "current"] ;
+  fhir:List.mode [ fhir:value "working"] ;
+  fhir:List.code [
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "https://profiles.ihe.net/ITI/MHD/CodeSystem/MHDlistTypes" ] ;
+       fhir:Coding.code [ fhir:value "submissionset" ]
+     ]
+  ] ;
+  fhir:List.subject [
+     fhir:link <https://interoperabilidad.minsal.cl/fhir/ig/mhd/Patient/PacienteEjemploMhd> ;
+     fhir:Reference.reference [ fhir:value "Patient/PacienteEjemploMhd" ]
+  ] ;
+  fhir:List.date [ fhir:value "2026-12-02T10:00:00-03:00"^^xsd:dateTime] ;
+  fhir:List.entry [
+     fhir:index 0 ;
+     fhir:List.entry.item [
+       fhir:Reference.reference [ fhir:value "urn:uuid:aaaaaaaa-bbbb-cccc-dddd-e00111100002" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://interoperabilidad.minsal.cl/fhir/ig/mhd/List/SubmissionSetEjemploMhd.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+
