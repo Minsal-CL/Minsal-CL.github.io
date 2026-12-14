@@ -9,12 +9,19 @@
   var contrast = read('a11y-contrast') === '1';
 
   function apply() {
-    root.style.fontSize = step ? STEPS[step] + '%' : '';
+    // El tema fija `html { font-size: 16px !important }`: hay que ganar con !important.
+    if (step) root.style.setProperty('font-size', STEPS[step] + '%', 'important');
+    else root.style.removeProperty('font-size');
     root.classList.toggle('a11y-contrast', contrast);
     var b = document.querySelector('[data-a11y="contrast"]');
     if (b) b.setAttribute('aria-pressed', contrast ? 'true' : 'false');
+    var down = document.querySelector('[data-a11y="font-down"]');
+    var up = document.querySelector('[data-a11y="font-up"]');
+    if (down) down.disabled = step === 0;
+    if (up) up.disabled = step === STEPS.length - 1;
   }
   apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
 
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-a11y]');

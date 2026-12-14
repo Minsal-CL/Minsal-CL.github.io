@@ -14,7 +14,7 @@ description: >-
   <div class="wrap cx-hero__grid">
     <div class="cx-tab" aria-label="10 y 11 de mayo de 2027">
       <span class="cx-tab__std">SAVE THE DATE</span>
-      <span class="cx-tab__d">10</span><span class="cx-tab__plus">+</span><span class="cx-tab__d">11</span>
+      <span class="cx-tab__d">10</span><span class="cx-tab__plus">&</span><span class="cx-tab__d">11</span>
       <span class="cx-tab__m">MAYO</span><span class="cx-tab__y">2027</span>
     </div>
     <div class="cx-hero__copy">

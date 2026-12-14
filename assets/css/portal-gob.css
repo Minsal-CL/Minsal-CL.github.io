@@ -37,6 +37,8 @@
 .gob-a11y { display: flex; gap: .25rem; }
 .gob-a11y button { display: inline-flex; align-items: center; gap: .3rem; height: 26px; min-width: 30px; padding: 0 .5rem; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; }
 .gob-a11y button:hover, .gob-a11y button[aria-pressed="true"] { background: rgba(255,255,255,.14); }
+.gob-a11y button[aria-pressed="true"] { border-color: #fff; }
+.gob-a11y button:disabled { opacity: .45; cursor: default; }
 .gob-a11y .ico { width: 14px; height: 14px; }
 @media (max-width: 52rem) {
   .gob-bar__links li:not(:nth-child(2)) { display: none; }
@@ -215,8 +217,15 @@
 @media (max-width: 48rem) { .gob-foot__inner { grid-template-columns: 1fr; } }
 
 /* ---------- accesibilidad: alto contraste ---------- */
-html.a11y-contrast { filter: contrast(1.2); }
-html.a11y-contrast body.portal { color: #111; }
+/* Sin `filter` en <html>: crearía un bloque contenedor y rompería los elementos position: fixed. */
+html.a11y-contrast {
+  --p-ink: #000; --p-body: #111; --p-muted: #222; --p-line: #555; --p-line-soft: #777;
+  --p-blue: #062f66; --p-blue-dk: #041f45; --p-teal: #004650;
+  --mn-ink: #000; --mn-body: #111; --mn-muted: #222; --mn-border: #555;
+  --mn-blue-600: #062f66; --mn-blue-700: #041f45; --mn-teal-600: #004650;
+}
+html.a11y-contrast body { color: #111; }
+html.a11y-contrast .portal p, html.a11y-contrast .portal li, html.a11y-contrast .portal td { color: #111; }
 html.a11y-contrast .portal a:not(.btn):not(.route):not(.doc-card) { text-decoration: underline; }
 html.a11y-contrast .portal .kicker, html.a11y-contrast .portal .hero__eyebrow { color: #005866; }
 
