@@ -1,25 +1,136 @@
 ---
-title: Inicio
-layout: home
-nav_order: 1    
+layout: portal
+title: Portal de Interoperabilidad en Salud
+nav_exclude: true
+description: >-
+  Hacemos posible que la información de salud acompañe a los usuarios, sin
+  importar dónde se atiendan. Portal de Interoperabilidad del Ministerio de
+  Salud de Chile.
 ---
-# Introducción
-El [Ministerio de Salud de Chile] ha decidido impulsar una estrategia de interoperabilidad para todo el sector salud del país, con la convicción de mejorar la calidad y oportunidad de la atención de salud, mediante un sistema más integrado y transparente en el flujo y manejo de la información por todos los actores involucrados, manteniendo al paciente como eje central de es te esfuerzo. El proyecto de interoperabilidad es una iniciativa que busca lograr la comunicación y el intercambio de información entre diferentes sistemas o plataformas tecnológicas, de manera que los datos puedan ser compartidos y utilizados de manera efectiva y eficiente.
 
-El objetivo principal de este proyecto es mejorar la interoperabilidad entre los sistemas de información y los procesos de negocio, lo que permitirá una mayor eficiencia en la gestión de los datos y una mejor toma de decisiones.
+<section class="hero hero--art hero--home">
+  <div class="wrap hero-split"><div class="hero-split__text">
+    <p class="hero__eyebrow">Ministerio de Salud · Chile</p>
+    <h2>Interoperabilidad para conectar la salud de Chile</h2>
+    <p class="page">
+      Hacemos posible que la información de salud pueda acompañar a
+      los usuarios, sin importar dónde se atiendan.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="{{ '/que-hacemos.html' | relative_url }}">Conocer qué hacemos</a>
+      <a class="btn btn--ghost" href="{{ '/arquitectura.html' | relative_url }}">Explorar la arquitectura</a>
+    </div>
+  </div>{% include portal/hero_art.html %}</div>
+</section>
 
-Para lograr este objetivo, se requiere la implementación de estándares y protocolos comunes que permitan la comunicación entre sistemas heterogéneos. También es necesario el desarrollo de interfaces y aplicaciones que faciliten la integración de los sistemas y la interoperabilidad de los datos.
+<section class="stats" aria-label="El ecosistema en cifras">
+  <div class="wrap stats__grid">
+    <div class="stat"><span class="ico-tile">{% include portal/ico.html name="layers" %}</span><b>5</b><span>componentes nacionales comunes</span></div>
+    <div class="stat"><span class="ico-tile ico-tile--teal">{% include portal/ico.html name="book-check" %}</span><b>7</b><span>estándares internacionales adoptados</span></div>
+    <div class="stat"><span class="ico-tile ico-tile--red">{% include portal/ico.html name="network" %}</span><b>7</b><span>tipos de actores conectados a la red</span></div>
+    <div class="stat"><span class="ico-tile ico-tile--gold">{% include portal/ico.html name="target" %}</span><b>3</b><span>proyectos priorizados en 2026</span></div>
+  </div>
+</section>
 
-En conclusión, el proyecto de interoperabilidad es una iniciativa importante para mejorar la eficiencia y la efectividad de la comunicación y el intercambio de información entre diferentes sistemas. Su implementación requiere de la adopción de estándares y protocolos comunes, así como del desarrollo de interfaces y aplicaciones que faciliten la integración de los sistemas y la interoperabilidad de los datos.
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Según tu interés</p>
+    <div class="routes">
+      <a class="route" href="{{ '/que-hacemos.html' | relative_url }}">
+        <b>Autoridades y equipos de salud</b>
+        <span>Qué resolvemos y por qué importa →</span>
+      </a>
+      <a class="route" href="{{ '/arquitectura.html' | relative_url }}">
+        <b>Arquitectos y equipos técnicos</b>
+        <span>Cómo funciona la arquitectura nacional →</span>
+      </a>
+      <a class="route" href="{{ '/recursos.html' | relative_url }}">
+        <b>Desarrolladores e implementadores</b>
+        <span>Guías FHIR, estándares y accesos →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-El propósito de este documento es servir de esquema general de las decisiones arquitecturales para los sistemas de información en salud del país. Este documento está pensado en estar en constante evolución a medida que los estándares y políticas en este ámbito van madurando en el tiempo.
+<section class="band band--tint">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Qué hacemos</p>
+      <h2>Cuatro capacidades para un sistema de salud conectado</h2>
+    </header>
+    <div class="cap-grid">
+      {%- for cap in site.data.capabilities -%}
+      <div class="cap">
+        <h3>{{ cap.title }}</h3>
+        <p>{{ cap.plain }}</p>
+      </div>
+      {%- endfor -%}
+    </div>
+    <p class="sec-more"><a class="lnk" href="{{ '/que-hacemos.html' | relative_url }}">Ver en detalle →</a></p>
+  </div>
+</section>
 
-## Propósito de la especificación
-- Dar una mirada general a la arquitectura de Sistemas de información de salud en Chile
-- Articular los requerimientos de los componentes de dicha arquitectura
-- Articular los flujos de trabajo actualmente identificados y los patrones que estos siguen
-- Proveer una referencia a los implementadores para su uso 
+<section class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Cómo lo hacemos</p>
+      <h2>El ecosistema de interoperabilidad</h2>
+      <p class="sec-intro">
+        Los usuarios se atienden en muchos sistemas distintos. Una arquitectura
+        nacional —con componentes comunes y estándares compartidos— los conecta,
+        y sobre ella se construyen los proyectos por proceso clínico.
+      </p>
+    </header>
+    {% include portal/ecosystem.html %}
+  </div>
+</section>
+
+
+<section class="band band--tint">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>Proyectos Priorizados 2026</h2>
+    </header>
+    <div class="doc-grid">
+      <div class="doc-card">
+        <span class="doc-card__label">Receta electrónica</span>
+        <strong>Prescripción digital, segura y verificable</strong>
+        <span>Permite emitir y validar recetas en formato estándar, reduciendo errores de transcripción y facilitando su dispensación en cualquier punto de la red.</span>
+      </div>
+      <div class="doc-card">
+        <span class="doc-card__label">Historia clínica compartida</span>
+        <strong>Información clínica disponible donde se atiende el usuario</strong>
+        <span>Da acceso a un resumen clínico interoperable entre establecimientos, favoreciendo la continuidad del cuidado y decisiones basadas en información completa.</span>
+      </div>
+      <div class="doc-card">
+        <span class="doc-card__label">Trazabilidad de medicamentos</span>
+        <strong>Seguimiento de la receta a la dispensación</strong>
+        <span>Vincula prescripción, dispensación y lote con terminología estandarizada, fortaleciendo la seguridad del paciente y la gestión farmacéutica.</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 
 
-[Ministerio de Salud de Chile]: https://minsal.cl
+<section class="band fb-band">
+  <div class="wrap fb-band__inner">
+    <div>
+      <p class="kicker">Tu experiencia cuenta</p>
+      <h2>¿Implementaste una Guía? Cuéntanos qué funciona y qué no</h2>
+      <p>Errores, ambigüedades, sugerencias o lo que funcionó bien: cada comentario lo revisa el equipo responsable de la guía.</p>
+    </div>
+    <a class="btn btn--primary" href="{{ '/comentarios.html' | relative_url }}">Comentar una guía</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">¿Vas a implementar?</p>
+      <h2>Las Guías de Implementación FHIR, los estándares y los accesos están en Recursos.</h2>
+    </header>
+    <a class="btn btn--primary" href="{{ '/recursos.html' | relative_url }}">Ir a Recursos</a>
+    
+  </div>
+</section>

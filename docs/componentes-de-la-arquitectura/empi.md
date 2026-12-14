@@ -1,34 +1,69 @@
 ---
-layout: default
+layout: portal
 title: Índice Maestro de Pacientes
-parent: Componentes de la Arquitectura
-nav_order: 1
+description: Identificación consistente de usuarios para intercambiar información clínica de forma segura entre sistemas.
 ---
 
-# Índice Maestro de Pacientes
+<section class="page-hero">
+  <div class="wrap">
+    <p class="hero__eyebrow">Componentes de la arquitectura</p>
+    <h1>Índice Maestro de Pacientes</h1>
+    <p class="page-hero__lead">
+      El EMPI (<em>Enterprise Master Patient Index</em>) permite reconocer de forma consistente a un mismo usuario entre organizaciones y sistemas de salud. Mantiene la coherencia de sus identificadores y datos demográficos para que la información clínica pueda asociarse y compartirse de manera confiable.
+    </p>
+  </div>
+</section>
 
-El EMPI (Enterprise Master Patient Index) es un componentente fundamental en el contexto de una Arquitectura Nacional de Interoperabilidad dentro de nuestro sector sanitario, al garantizar identificación precisa de los pacientes, coherencia de los datos y el intercambio eficaz de datos entre las distintas partes interesadas, contribuyendo en última instancia a mejorar la atención al paciente. A continuación describiremos brevemente el rol e importancia que este tiene.
+<section class="band">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Identidad compartida</p>
+      <h2>Una referencia única para los intercambios interoperables</h2>
+      <p class="sec-intro">
+        El EMPI correlaciona registros, ayuda a resolver duplicados y entrega
+        una referencia única de identidad para los intercambios
+        interoperables de la red asistencial.
+      </p>
+    </header>
+  </div>
+</section>
 
-## **Función del EMPI**
+<section class="band band--tint">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker">Aportes a la red de salud</p>
+      <h2>Qué habilita este componente</h2>
+    </header>
+    <div class="cap-grid">
+      <div class="cap">
+        <h3>Interoperabilidad</h3>
+        <p>Permite correlacionar registros provenientes de distintos establecimientos y aplicaciones, asociando la información con el usuario correcto.</p>
+      </div>
+      <div class="cap">
+        <h3>Seguridad</h3>
+        <p>Reduce el riesgo de identificación errónea y apoya una atención clínica basada en datos coherentes y un historial correctamente vinculado.</p>
+      </div>
+      <div class="cap">
+        <h3>Calidad de datos</h3>
+        <p>Gestiona duplicados y consistencia, contribuyendo al gobierno de datos al mantener identificadores y atributos demográficos confiables.</p>
+      </div>
+      <div class="cap">
+        <h3>Eficiencia</h3>
+        <p>Evita registros redundantes, disminuye reprocesos administrativos y facilita el intercambio oportuno de información.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-- El EMPI es el principal responsable de la gestión y el mantenimiento de identidades de pacientes precisas y coherentes en diferentes organizaciones que forman parte del sistema nacional de salud. Sirve como **repositorio centralizado** de la información demográfica del paciente, como nombre, fecha de nacimiento, dirección e identificadores únicos como números como el Rol Único Nacional (RUN) o números de historia clínica. 
-
-- Este actúa como puente entre sistemas de información sanitaria dispares, garantizando que los datos de los pacientes procedentes de diversas fuentes puedan integrarse y correlacionarse con precisión. Esto es esencial para lograr la interoperabilidad, ya que permite a diferentes proveedores y organizaciones sanitarias compartir e intercambiar información de los pacientes sin problemas.
-
-- EMPI emplea algoritmos para identificar y resolver registros duplicados de pacientes. Esto es fundamental para evitar errores, mejorar la seguridad de los pacientes y reducir las ineficiencias administrativas que pueden derivarse de tener varios registros de un mismo individuo. Al mantener una única fuente autorizada de información sobre la identidad del paciente, el EMPI ayuda a garantizar que los datos del paciente sean precisos y de alta calidad. Esto es esencial para la toma de decisiones clínica y la elaboración de informes.
-
-## **Importancia de la EMPI en una arquitectura nacional de interoperabilidad**
-
-**Interoperabilidad:** La EMPI es la piedra angular de la interoperabilidad en salud. Permite a las distintas organizaciones, sistemas y partes interesadas del sector sanitario intercambiar datos de pacientes de forma fiable. Sin una EMPI sólida, es probable que los esfuerzos de interoperabilidad se vean obstaculizados por incoherencias y errores en los datos.
-
-La identificación precisa de los pacientes es crucial para su seguridad. EMPI ayuda a prevenir errores de medicación, diagnósticos erróneos y otros eventos adversos que pueden ocurrir cuando los proveedores de atención médica no tienen un historial completo y preciso del paciente.
-
-EMPI reduce los gastos administrativos al agilizar el proceso de registro de pacientes. Las organizaciones sanitarias pueden evitar la entrada de datos redundantes y mejorar la eficiencia del intercambio de datos.
-
-**Gobierno de datos:** EMPI apoya los esfuerzos de gobierno de datos garantizando que los datos de los pacientes sean coherentes y fiables. Esto es importante para cumplir con las regulaciones nacionales de privacidad de datos.
-
-**Atención centrada en el paciente:** Una EMPI completa ayuda a prestar una atención centrada en el paciente al proporcionar a los profesionales sanitarios una visión completa y precisa del historial médico de un paciente, independientemente de dónde se hayan originado los datos.
-
-**Reducción de gasto:** Al reducir los registros duplicados y mejorar la precisión de los datos, la EMPI puede suponer un ahorro de costes para las organizaciones sanitarias y los aseguradores.
-
-Aquí podrá encontrar la Guía de Implementación del [Índice Maestro de Pacientes](https://interoperabilidad.minsal.cl/fhir/ig/mpi/) de MINSAL.
+<section class="band next-band">
+  <div class="wrap">
+    <h2>Guía de implementación</h2>
+    <p>
+      La Guía de Implementación del Índice Maestro de Pacientes describe los
+      perfiles y reglas técnicas para integrar esta capacidad.
+    </p>
+    <div class="next-links">
+      <a class="btn btn--primary" href="https://interoperabilidad.minsal.cl/fhir/ig/mpi/">Ver la guía de implementación</a>
+    </div>
+  </div>
+</section>

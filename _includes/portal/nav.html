@@ -1,0 +1,112 @@
+<div class="gob-top" id="top">
+  <div class="gob-bar">
+    <div class="gob-bar__inner">
+      <a class="gob-bar__home" href="https://www.minsal.cl" target="_blank" rel="noopener">
+        <img class="gob-bar__logo" src="{{ '/assets/images/logo-minsal-gob.png' | relative_url }}" alt="Ministerio de Salud — Gobierno de Chile" width="300" height="63">
+      </a>
+      <ul class="gob-bar__links">
+        <li><a href="https://www.gob.cl" target="_blank" rel="noopener">gob.cl</a></li>
+        <li><a href="https://saludresponde.minsal.cl/" target="_blank" rel="noopener">{% include portal/ico.html name="phone" %}Salud Responde <b>600 360 7777</b></a></li>
+        <li><a href="https://oirs.minsal.cl/" target="_blank" rel="noopener">OIRS</a></li>
+      </ul>
+      <div class="gob-a11y" role="group" aria-label="Opciones de accesibilidad">
+        <button type="button" data-a11y="font-down" aria-label="Disminuir tamaño de texto">A&minus;</button>
+        <button type="button" data-a11y="font-up" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-a11y="contrast" aria-pressed="false">{% include portal/ico.html name="contrast" %}<span>Contraste</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="pnav" id="pnav">
+  <div class="pnav__inner">
+    <a class="pnav__brand" href="{{ '/' | relative_url }}">
+      <span class="pnav__brand-text">
+        <b>Interoperabilidad en Salud</b>
+        <i>Ministerio de Salud · Chile</i>
+      </span>
+    </a>
+
+    <button class="pnav__toggle" aria-expanded="false" aria-controls="pnav-menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="pnav__menu" id="pnav-menu" aria-label="Principal">
+      <ul class="pnav__links">
+        {%- for item in site.data.portal_nav -%}
+          {%- assign is_active = false -%}
+          {%- if item.match contains 'EXACT:' -%}
+            {%- assign exact = item.match | remove: 'EXACT:' -%}
+            {%- if page.url == exact -%}{%- assign is_active = true -%}{%- endif -%}
+          {%- elsif page.url contains item.match -%}
+            {%- assign is_active = true -%}
+          {%- endif -%}
+          <li>
+            {%- if item.label == 'Componentes' -%}
+            <details class="pnav__dropdown">
+              <summary{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</summary>
+              <div class="pnav__dropdown-panel">
+                <a href="{{ '/docs/componentes-de-la-arquitectura/empi.html' | relative_url }}">
+                  <strong>Índice Maestro de Pacientes</strong>
+                  <span>Identificación consistente de pacientes entre sistemas.</span>
+                </a>
+                <a href="{{ '/docs/componentes-de-la-arquitectura/hpd.html' | relative_url }}">
+                  <strong>Directorio de Prestadores</strong>
+                  <span>Información confiable sobre los profesionales que prestan atención de salud.</span>
+                </a>
+                <a href="{{ '/docs/componentes-de-la-arquitectura/mfr.html' | relative_url }}">
+                  <strong>Maestro Prestadores Institucionales</strong>
+                  <span>Directorio de establecimientos de salud, con identificación y ubicación.</span>
+                </a>
+                <a href="{{ '/docs/componentes-de-la-arquitectura/terminologicos.html' | relative_url }}">
+                  <strong>Servicios Terminológicos</strong>
+                  <span>Códigos y conceptos clínicos con significado compartido.</span>
+                </a>
+                <a class="pnav__dropdown-all" href="{{ item.url | relative_url }}">Ver todos los componentes</a>
+              </div>
+            </details>
+            {%- else -%}
+            <a href="{{ item.url | relative_url }}"{% if item.highlight %} class="pnav__hl"{% endif %}{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="pnav__actions">
+        {% if site.search_enabled != false %}
+          <button type="button" class="pnav__search-btn" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+            <span>Buscar</span>
+          </button>
+        {% endif %}
+        <a class="pnav__cta" href="{{ '/fhir/ig/' | relative_url }}" target="_blank" rel="noopener">Guías FHIR&nbsp;↗</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+(function () {
+  function initPortalNav() {
+  var nav = document.getElementById('pnav');
+  var toggle = nav && nav.querySelector('.pnav__toggle');
+  var menu = document.getElementById('pnav-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+  }
+  /* Sombra al hacer scroll */
+  var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 4); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPortalNav);
+  } else {
+    initPortalNav();
+  }
+})();
+</script>

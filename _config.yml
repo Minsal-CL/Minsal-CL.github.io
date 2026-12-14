@@ -1,35 +1,100 @@
 title: Interoperabilidad MINSAL
-description: Página oficial de documentación de los proyectos de interoperabilidad MINSAL-CL
-#theme: just-the-docs
-remote_theme: pmarsceill/just-the-docs
+description: Documentación oficial de la estrategia de interoperabilidad en salud del Ministerio de Salud de Chile.
+theme: just-the-docs
+#remote_theme: pmarsceill/just-the-docs
 url: https://minsal-cl.github.io/
+lang: es-CL
 
 logo: "/assets/images/MINSAL.png"
-
 favicon_ico: "/assets/images/gob_favicon.ico"
 
-color_scheme: light
+# Esquema visual propio (ver _sass/color_schemes/minsal.scss)
+color_scheme: minsal
 
+# --- Navegación / chrome del tema ---
+search_enabled: true
+search:
+  heading_level: 2
+  previews: 3
+  preview_words_before: 4
+  preview_words_after: 4
+  tokenizer_separator: /[\s\-/]+/
+  rel_url: true
+  button: false
+
+heading_anchors: true
+back_to_top: false
+back_to_top_text: "Volver arriba"
+
+aux_links:
+  "Guías de Implementación (FHIR IG)":
+    - "https://interoperabilidad.minsal.cl/fhir/ig"
+aux_links_new_tab: true
+
+nav_external_links:
+  - title: "Sitio institucional MINSAL"
+    url: "https://minsal.cl"
+    hide_icon: false
+
+footer_content: >-
+  Ministerio de Salud de Chile — Departamento de Transformación Digital. Contenido bajo licencia MIT.
+last_edit_timestamp: true
+last_edit_time_format: "%d/%m/%Y"
+gh_edit_link: false
+
+# --- Retroalimentación de las Guías de Implementación (ver comentarios.md) ---
+# Microsoft Form incrustado. Pasos para crearlo: FORMULARIO-COMENTARIOS.md
+# form_url:       URL del formulario (forms.office.com/...). Vacío = aviso "no configurado".
+# prefill_url:    URL rellenada previamente generada en Forms con los valores de
+#                 prefill_sample. Vacío = sin prellenado de guía/versión/página.
+# prefill_sample: valores de ejemplo usados al generar prefill_url (guia debe ser
+#                 una opción exacta de la pregunta "Guía"; mayúsculas no importan).
+feedback:
+  form_url: "https://forms.cloud.microsoft/r/dEv0eHSX5L"
+  prefill_url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fNVEdMgE3kKggd2JmvKSLtbF9Nbxf2xLgvknufGEdsdURFhKNjZITVhTV1E5MUdRNUZOSjdNSUJLNS4u&r9caef4e0bc26454d8d7c919ef261106d=%22Receta%20Electr%C3%B3nica%20(SNRE)%22&r7144cefc7bdd43ea9db5b4d0d058af36=Version&r642d8c82da3b44dea3b42cd93aff7dff=Pagina"
+  prefill_sample:
+    guia: "Receta Electrónica (SNRE)"
+    version: "VERSION"
+    pagina: "PAGINA"
+
+# --- Callouts (bloques destacados en contenido) ---
+callouts_level: quiet
+callouts:
+  nota:
+    title: Nota
+    color: blue
+  importante:
+    title: Importante
+    color: yellow
+  advertencia:
+    title: Advertencia
+    color: red
+  tip:
+    title: Recomendación
+    color: green
 
 
 # Aplica valores por defecto a archivos .md
 defaults:
-  # EJEMPLO: ocultar del menú todo lo que esté en la carpeta NID
+  # Oculta del menú el árbol de Guías de Implementación publicadas (fhir/ig)
   - scope:
-      path: "fhir/ig"     # <-- aquí pones la carpeta donde están esos 100 md
-      type: "pages"   # páginas normales
+      path: "fhir/ig"
+      type: "pages"
     values:
       nav_exclude: true
+      search_exclude: true
 
+include:
+  - fhir/ig/index.html
 
-#---
-#layout: default
-#title: Especificacion de la Arquitectura
-#nav_order: 2
-#has_children: true
-#---
-#layout: default
-#title: Componentes de la Arquitectura
-#nav_order: 3
-#has_children: true
-#---
+exclude:
+  - Manuales/
+  - README.md
+  - fix_bad_commit
+  - "*.code-workspace"
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  # fhir/ NO se excluye: ahí se publican las Guías de Implementación (fhir/ig/...).
+  # Para compilar rápido en local se puede agregar temporalmente.
+  - FORMULARIO-COMENTARIOS.md
