@@ -18,14 +18,16 @@ description: >-
       <span class="cx-tab__m">MAYO</span><span class="cx-tab__y">2027</span>
     </div>
     <div class="cx-hero__copy">
-      <p class="kicker">Conectatón MINSAL 2027 · Conectando la salud de nuestro país</p>
+      <img class="cx-logo" src="{{ '/assets/images/conectaton/logo-conectaton.png' | relative_url }}" width="1000" height="453"
+           alt="Ministerio de Salud — Conectatón">
+      <p class="kicker">Conectando la salud de nuestro país</p>
       <h1>Conectamos la salud para cuidar mejor</h1>
       <p class="page-hero__lead">
         Una jornada técnica y colaborativa en la que equipos de los Servicios de
         Salud y proveedores tecnológicos prueban juntos cómo sus sistemas
         intercambian información clínica bajo estándares comunes.
       </p>
-      <div><a class="btn btn--primary" href="#contacto">Quiero más información</a></div>
+      <div><a class="btn btn--primary" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">Quiero más información</a></div>
       <p class="cx-facts">
         <span><b>10 y 11 de mayo de 2027</b></span>
         <span>Sede por confirmar</span>
@@ -124,15 +126,14 @@ description: >-
     <div>
       <p class="kicker">Fechas</p>
       <h2>Calendario</h2>
-      <p class="sec-intro">Las inscripciones oficiales abren el 9 de marzo y cierran el 16 de abril. Si tienes dudas antes, escríbenos.</p>
-      <p class="sec-more"><a class="btn btn--ghost" href="#contacto">Hacer una consulta</a></p>
+      <p class="sec-intro">Las inscripciones oficiales abren el 9 de marzo y cierran el 16 de abril. Si tienes dudas antes, escríbenos a <a href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">conectaton@minsal.cl</a>.</p>
+      <p class="sec-more"><a class="btn btn--ghost" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">Hacer una consulta</a></p>
     </div>
     <ol class="cx-steps">
       <li class="is-hot"><span class="cx-steps__when">14 dic 2026</span><div><strong>Save the date</strong></div></li>
       <li><span class="cx-steps__when">9 mar 2027</span><div><strong>Lanzamiento e inscripciones oficiales</strong></div></li>
       <li><span class="cx-steps__when">16 mar</span><div><strong>Webinar de alineamiento</strong><span class="cx-steps__sub">Propósito, tracks, reglas y fechas</span></div></li>
       <li><span class="cx-steps__when">23 mar</span><div><strong>Webinar técnico</strong><span class="cx-steps__sub">Arquitectura, estándares y escenarios</span></div></li>
-      <li><span class="cx-steps__when">31 mar</span><div><strong>Referentes designados por cada Servicio de Salud</strong></div></li>
       <li><span class="cx-steps__when">16 abr</span><div><strong>Cierre de inscripciones</strong></div></li>
       <li><span class="cx-steps__when">19 abr</span><div><strong>Publicación de guías técnicas</strong><span class="cx-steps__sub">Y apertura del canal de consultas</span></div></li>
       <li class="is-hot"><span class="cx-steps__when">10 y 11 may</span><div><strong>Conectatón MINSAL 2027</strong><span class="cx-steps__sub">Sede por confirmar</span></div></li>
@@ -141,34 +142,12 @@ description: >-
   </div>
 </section>
 
-<section class="band" id="contacto">
-  <div class="wrap cx-formbox">
-    <div>
-      <p class="kicker">Contacto</p>
-      <h2>¿Tienes consultas o quieres más información?</h2>
-      <p class="sec-intro">Completa el siguiente formulario y nos comunicaremos contigo.</p>
-      <p class="cx-note" style="margin-top:1rem">Formulario de muestra: antes de publicar debe conectarse al formulario oficial de contacto.</p>
-    </div>
-    <form class="cx-form" id="cx-form" novalidate>
-      <label>Nombre y apellido<input id="cx-nombre" name="nombre" required autocomplete="name"></label>
-      <label>Correo institucional<input id="cx-correo" name="correo" type="email" required autocomplete="email"></label>
-      <label class="is-full">Institución<input id="cx-inst" name="institucion" required></label>
-      <label>Tipo de institución<select name="tipo"><option>Servicio de Salud</option><option>APS municipal</option><option>Proveedor de software clínico</option><option>Universidad</option><option>Otro</option></select></label>
-      <label>Rol<select name="rol"><option>Equipo TI / integración</option><option>Referente clínico</option><option>Gestión de listas de espera</option><option>Dirección o jefatura</option><option>Otro</option></select></label>
-      <label class="is-full">Tema<select name="tema"><option>Quiero más información</option><option>Track Continuidad del cuidado</option><option>Track Tiempos de espera</option><option>Participación como proveedor</option><option>Inscripciones y fechas</option><option>Otro</option></select></label>
-      <label class="is-full">Tu consulta<textarea id="cx-msg" name="consulta" rows="4" required></textarea></label>
-      <div class="is-full"><button class="btn btn--primary" type="submit">Enviar</button></div>
-      <p class="cx-form__msg" id="cx-form-msg" role="status" hidden></p>
-    </form>
-  </div>
-</section>
-
 <section class="band band--tint cx-faq" id="faq">
   <div class="wrap wrap--narrow">
     <p class="kicker">Preguntas</p>
     <h2>Preguntas frecuentes</h2>
     <details><summary>¿Tiene costo participar?</summary><p>No. La participación es gratuita para los equipos inscritos.</p></details>
-    <details><summary>¿Cuándo me puedo inscribir?</summary><p>Las inscripciones oficiales abren el 9 de marzo de 2027 y cierran el 16 de abril. Si quieres que te avisemos, déjanos tus datos en el formulario de contacto.</p></details>
+    <details><summary>¿Cuándo me puedo inscribir?</summary><p>Las inscripciones oficiales abren el 9 de marzo de 2027 y cierran el 16 de abril. Si quieres que te avisemos, escríbenos a <a href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">conectaton@minsal.cl</a>.</p></details>
     <details><summary>¿Necesito tener mi sistema listo antes del evento?</summary><p>Las guías y escenarios de cada track se publican el 19 de abril, con un canal de consultas, para que cada equipo llegue sabiendo qué va a probar. El acceso para conectar se habilita el día del evento.</p></details>
     <details><summary>¿Se usan datos reales de pacientes?</summary><p>No. Todas las pruebas y demostraciones se hacen con datos ficticios.</p></details>
     <details><summary>¿Hay premios o un ranking?</summary><p>No. Es una actividad colaborativa. Los equipos que completen escenarios reciben un certificado de participación.</p></details>
@@ -180,8 +159,9 @@ description: >-
     <div>
       <h2>Nos vemos en la Conectatón</h2>
       <p>10 y 11 de mayo de 2027 · Una iniciativa del Ministerio de Salud</p>
+      <p>Consultas: <a href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">conectaton@minsal.cl</a></p>
     </div>
-    <a class="btn" href="#contacto">Contáctanos</a>
+    <a class="btn" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">Contáctanos</a>
   </div>
 </section>
 
@@ -202,7 +182,7 @@ description: >-
       var X = function (n) { return m + n.x * (W - 2 * m); };
       var Y = function (n) { return 28 + n.y * (H - 56); };
       var hub = nodes[nodes.length - 1], hx = X(hub), hy = Y(hub);
-      var s = '<defs><linearGradient id="cx-lg" x1="0" x2="1"><stop offset="0" stop-color="#40c4c0"/><stop offset="1" stop-color="#0b4ea2"/></linearGradient></defs>';
+      var s = '<defs><linearGradient id="cx-lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="0"><stop offset="0" stop-color="#40c4c0"/><stop offset="1" stop-color="#0b4ea2"/></linearGradient></defs>';
       nodes.slice(0, -1).forEach(function (n, i) {
         var x = X(n), y = Y(n), mx = (x + hx) / 2;
         var d = 'M' + x + ' ' + y + 'C' + mx + ' ' + y + ' ' + mx + ' ' + hy + ' ' + hx + ' ' + hy;
@@ -222,24 +202,6 @@ description: >-
       net.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + s + '</svg>';
     };
     if ('ResizeObserver' in window) new ResizeObserver(draw).observe(net); else draw();
-  }
-
-  var form = document.getElementById('cx-form'), msg = document.getElementById('cx-form-msg');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nombre = document.getElementById('cx-nombre');
-      var fields = [nombre, document.getElementById('cx-correo'), document.getElementById('cx-inst'), document.getElementById('cx-msg')];
-      var bad = fields.filter(function (el) { return !el.value.trim() || (el.type === 'email' && !el.checkValidity()); })[0];
-      msg.hidden = false;
-      if (bad) {
-        msg.textContent = 'Revisa los campos: nombre, correo válido, institución y consulta son obligatorios.';
-        bad.focus();
-        return;
-      }
-      msg.textContent = '¡Gracias, ' + nombre.value.trim().split(' ')[0] + '! Recibimos tu mensaje. Nos comunicaremos contigo a la brevedad.';
-      form.reset();
-    });
   }
 })();
 </script>
