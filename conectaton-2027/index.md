@@ -130,7 +130,7 @@ description: >-
       <p class="sec-more"><a class="btn btn--ghost" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">Hacer una consulta</a></p>
     </div>
     <ol class="cx-steps">
-      <li class="is-hot"><span class="cx-steps__when">14 dic 2026</span><div><strong>Save the date</strong></div></li>
+      <li class="is-hot"><span class="cx-steps__when">15 dic 2026</span><div><strong>Save the date</strong></div></li>
       <li><span class="cx-steps__when">9 mar 2027</span><div><strong>Lanzamiento e inscripciones oficiales</strong></div></li>
       <li><span class="cx-steps__when">16 mar</span><div><strong>Webinar de alineamiento</strong><span class="cx-steps__sub">Propósito, tracks, reglas y fechas</span></div></li>
       <li><span class="cx-steps__when">23 mar</span><div><strong>Webinar técnico</strong><span class="cx-steps__sub">Arquitectura, estándares y escenarios</span></div></li>
