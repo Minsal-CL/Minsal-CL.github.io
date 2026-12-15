@@ -57,7 +57,7 @@ description: >-
   <div class="wrap">
     <header class="sec-head">
       <p class="kicker">Alcance</p>
-      <h2>Lo que hacemos, y lo que no</h2>
+      <h2>Alcances y límites</h2>
       <p class="sec-intro">
         La Unidad diseña la arquitectura que conecta los sistemas de salud del
         país y acuerda con la red cómo, cuándo y bajo qué reglas se intercambia
