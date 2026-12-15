@@ -140,28 +140,6 @@ flowchart TB
   </div>
 </section>
 
-<section class="band prose-band">
-  <div class="wrap wrap--narrow">
-    <header class="sec-head">
-      <p class="kicker">Estado</p>
-      <h2>Estado, brechas y próximos pasos</h2>
-    </header>
-    <p>
-      [POR COMPLETAR: estado actual del proyecto, alcance de la
-      implementación vigente y sistemas ya integrados].
-    </p>
-    <p>
-      <strong>Brechas conocidas:</strong>
-      [POR COMPLETAR: brechas de datos o de cobertura que impiden hoy
-      reconstruir la traza completa en todos los casos].
-    </p>
-    <p>
-      <strong>Próximos pasos:</strong>
-      [POR COMPLETAR: hitos y fechas].
-    </p>
-  </div>
-</section>
-
 <section class="band next-band">
   <div class="wrap">
     <h2>Contenido relacionado</h2>
