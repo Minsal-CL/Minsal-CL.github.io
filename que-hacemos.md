@@ -59,9 +59,13 @@ description: >-
       <p class="kicker">Alcance</p>
       <h2>Lo que hacemos, y lo que no</h2>
       <p class="sec-intro">
-        La Unidad define y opera el intercambio de información entre
-        sistemas. No reemplaza las responsabilidades clínicas, farmacéuticas
-        ni ciudadanas: cada área conserva su rol.
+        La Unidad diseña la arquitectura que conecta los sistemas de salud del
+        país y acuerda con la red cómo, cuándo y bajo qué reglas se intercambia
+        la información. Establece los estándares, guías técnicas y
+        terminologías comunes, y acompaña a los Servicios de Salud y a los
+        proveedores desde la primera prueba hasta la puesta en producción.
+        Cada área conserva su rol; la Unidad se asegura de que la información
+        llegue completa, segura y a tiempo.
       </p>
     </header>
     <div class="cap-grid">
