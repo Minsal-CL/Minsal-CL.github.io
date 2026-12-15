@@ -102,11 +102,14 @@ description: >-
     </header>
     <div class="mini-grid">
       {%- for c in site.data.components -%}
-      <a class="mini" href="{{ '/componentes.html' | relative_url }}#{{ c.id }}">
+      <div class="mini mini--static">
         {% include portal/badge.html status=c.estado %}
         <b>{{ c.title }}</b>
         <span>{{ c.plain }}</span>
-      </a>
+        {%- if c.ig %}
+        <a class="lnk mini__link" href="{{ c.ig }}">{% if c.ig == 'https://interoperabilidad.minsal.cl/fhir/ig/' %}Ver guías de implementación{% else %}Ver guía de implementación{% endif %} →</a>
+        {%- endif %}
+      </div>
       {%- endfor -%}
     </div>
     <p class="sec-more"><a class="lnk" href="{{ '/componentes.html' | relative_url }}">Ver el catálogo de componentes →</a></p>
