@@ -25,7 +25,7 @@ description: >-
   <div class="wrap wrap--narrow">
     <header class="sec-head">
       <p class="kicker">Por qué existe</p>
-      <h2>Hacia un medicamento trazable de extremo a extremo</h2>
+      <h2>Hacia una trazabilidad de extremo a extremo del medicamento</h2>
     </header>
     <div class="step">
       <p class="step__n">El problema</p>
