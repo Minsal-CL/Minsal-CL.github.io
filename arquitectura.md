@@ -137,79 +137,79 @@ description: >-
       <p class="kicker">4 · Trayectoria</p>
       <h2>Evolución de la interoperabilidad en salud en Chile</h2>
       <p class="sec-intro">
-        De lineamientos y digitalización de la red hacia servicios nacionales,
-        identidad común y continuidad del cuidado.
+        Desde los servicios nacionales, la identidad común y la continuidad del
+        cuidado de hoy, hasta los primeros lineamientos y la digitalización de la red.
       </p>
     </header>
     <ol class="cap-list cap-list--timeline">
-      <li class="cap-row">
+      <li class="cap-row" id="hcc">
         <div class="cap-row__mark">1</div>
         <div class="cap-row__body">
-          <h3>2005–2006 · Libro Azul</h3>
-          <p class="cap-row__detail">Primera visión sectorial de transformación digital e interoperabilidad en salud.</p>
+          <h3>2026+ · HCC + Receta + Trazabilidad</h3>
+          <p class="cap-row__detail">Consolidación de una capacidad nacional para compartir información clínica y farmacológica, centrada en los usuarios. Ver <a href="{{ '/receta-trazabilidad/' | relative_url }}">Receta Nacional y Trazabilidad de Medicamentos →</a></p>
         </div>
       </li>
       <li class="cap-row">
         <div class="cap-row__mark">2</div>
         <div class="cap-row__body">
-          <h3>2008 en adelante · Estrategia SIDRA</h3>
-          <p class="cap-row__detail">Informatización progresiva de la Red Asistencial e integración de procesos clínicos y administrativos.</p>
+          <h3>2025 · Sistema Nacional de Receta Electrónica</h3>
+          <p class="cap-row__detail">La interoperabilidad se traduce en un servicio nacional visible para usuarios, prescriptores y dispensadores.</p>
         </div>
       </li>
       <li class="cap-row">
         <div class="cap-row__mark">3</div>
-        <div class="cap-row__body">
-          <h3>2013 · Mapa de Ruta e-Salud 2011–2020</h3>
-          <p class="cap-row__detail">La interoperabilidad, la arquitectura sectorial y los estándares se incorporan como capacidades estratégicas.</p>
-        </div>
-      </li>
-      <li class="cap-row">
-        <div class="cap-row__mark">4</div>
-        <div class="cap-row__body">
-          <h3>2013 en adelante · Terminologías y estándares clínicos</h3>
-          <p class="cap-row__detail">Fortalecimiento progresivo de estándares comunes para compartir información con significado común.</p>
-        </div>
-      </li>
-      <li class="cap-row">
-        <div class="cap-row__mark">5</div>
-        <div class="cap-row__body">
-          <h3>2022–2023 · Arquitectura nacional de interoperabilidad</h3>
-          <p class="cap-row__detail">Impulso de FHIR, guías de implementación, servicios comunes y componentes habilitantes.</p>
-        </div>
-      </li>
-      <li class="cap-row">
-        <div class="cap-row__mark">6</div>
-        <div class="cap-row__body">
-          <h3>2023 · MPI / Maestro de Pacientes</h3>
-          <p class="cap-row__detail">Base para la identificación unívoca y la correlación de usuarios entre distintos sistemas y establecimientos.</p>
-        </div>
-      </li>
-      <li class="cap-row">
-        <div class="cap-row__mark">7</div>
-        <div class="cap-row__body">
-          <h3>2023–2024 · Tiempos de Espera Interoperable</h3>
-          <p class="cap-row__detail">La interoperabilidad comienza a aplicarse a procesos ministeriales y asistenciales concretos.</p>
-        </div>
-      </li>
-      <li class="cap-row">
-        <div class="cap-row__mark">8</div>
         <div class="cap-row__body">
           <h3>2024 · Ley N.° 21.668</h3>
           <p class="cap-row__detail">La interoperabilidad de fichas clínicas adquiere respaldo legal y refuerza la continuidad del cuidado.</p>
         </div>
       </li>
       <li class="cap-row">
-        <div class="cap-row__mark">9</div>
+        <div class="cap-row__mark">4</div>
         <div class="cap-row__body">
-          <h3>2025 · Sistema Nacional de Receta Electrónica</h3>
-          <p class="cap-row__detail">La interoperabilidad se traduce en un servicio nacional visible para usuarios, prescriptores y dispensadores.</p>
+          <h3>2023–2024 · Tiempos de Espera Interoperable</h3>
+          <p class="cap-row__detail">La interoperabilidad comienza a aplicarse a procesos ministeriales y asistenciales concretos.</p>
         </div>
       </li>
-      <li class="cap-row" id="hcc">
+      <li class="cap-row">
+        <div class="cap-row__mark">5</div>
+        <div class="cap-row__body">
+          <h3>2023 · MPI / Maestro de Pacientes</h3>
+          <p class="cap-row__detail">Base para la identificación unívoca y la correlación de usuarios entre distintos sistemas y establecimientos.</p>
+        </div>
+      </li>
+      <li class="cap-row">
+        <div class="cap-row__mark">6</div>
+        <div class="cap-row__body">
+          <h3>2022–2023 · Arquitectura nacional de interoperabilidad</h3>
+          <p class="cap-row__detail">Impulso de FHIR, guías de implementación, servicios comunes y componentes habilitantes.</p>
+        </div>
+      </li>
+      <li class="cap-row">
+        <div class="cap-row__mark">7</div>
+        <div class="cap-row__body">
+          <h3>2013 en adelante · Terminologías y estándares clínicos</h3>
+          <p class="cap-row__detail">Fortalecimiento progresivo de estándares comunes para compartir información con significado común.</p>
+        </div>
+      </li>
+      <li class="cap-row">
+        <div class="cap-row__mark">8</div>
+        <div class="cap-row__body">
+          <h3>2013 · Mapa de Ruta e-Salud 2011–2020</h3>
+          <p class="cap-row__detail">La interoperabilidad, la arquitectura sectorial y los estándares se incorporan como capacidades estratégicas.</p>
+        </div>
+      </li>
+      <li class="cap-row">
+        <div class="cap-row__mark">9</div>
+        <div class="cap-row__body">
+          <h3>2008 en adelante · Estrategia SIDRA</h3>
+          <p class="cap-row__detail">Informatización progresiva de la Red Asistencial e integración de procesos clínicos y administrativos.</p>
+        </div>
+      </li>
+      <li class="cap-row">
         <div class="cap-row__mark">10</div>
         <div class="cap-row__body">
-          <h3>2026+ · HCC + Receta + Trazabilidad</h3>
-          <p class="cap-row__detail">Consolidación de una capacidad nacional para compartir información clínica y farmacológica, centrada en los usuarios. Ver <a href="{{ '/receta-trazabilidad/' | relative_url }}">Receta Nacional y Trazabilidad de Medicamentos →</a></p>
+          <h3>2005–2006 · Libro Azul</h3>
+          <p class="cap-row__detail">Primera visión sectorial de transformación digital e interoperabilidad en salud.</p>
         </div>
       </li>
     </ol>

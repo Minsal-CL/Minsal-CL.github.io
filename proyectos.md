@@ -10,7 +10,7 @@ description: >-
 <section class="hero">
   <div class="wrap">
     <p class="hero__eyebrow">Proyectos</p>
-    <h2>Portafolio de procesos clínicos interoperables</h2>
+    <h2>Portafolio de proyectos de interoperabilidad</h2>
     <p class="page">
       Cada proyecto lleva la interoperabilidad a un proceso clínico concreto,
       reutilizando los componentes comunes de la arquitectura nacional.
