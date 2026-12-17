@@ -32,6 +32,31 @@ description: >-
   </div>
 </section>
 
+<section class="band cx-home" aria-labelledby="cx-home-title">
+  <div class="wrap">
+    <div class="cx-home__card">
+      <div class="cx-home__date" aria-label="Mayo de 2027">
+        <span class="cx-home__std">Save the date</span>
+        <span class="cx-home__m">Mayo</span>
+        <span class="cx-home__y">2027</span>
+      </div>
+      <div class="cx-home__body">
+        <img class="cx-home__logo" src="{{ '/assets/images/conectaton/logo-conectaton.png' | relative_url }}" width="1000" height="453" alt="Ministerio de Salud — Conectatón" loading="lazy">
+        <h2 id="cx-home-title">Conectatón MINSAL 2027</h2>
+        <p>
+          Una jornada técnica y colaborativa en la que equipos de los Servicios
+          de Salud y proveedores tecnológicos prueban juntos el intercambio de
+          información clínica bajo estándares comunes.
+        </p>
+        <div class="cx-home__actions">
+          <a class="btn btn--primary" href="{{ '/conectaton-2027/' | relative_url }}">Conocer la Conectatón</a>
+          <a class="lnk" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">conectaton@minsal.cl</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <p class="kicker">Según tu interés</p>

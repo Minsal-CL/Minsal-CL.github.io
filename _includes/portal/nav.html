@@ -28,7 +28,8 @@
     </a>
 
     <button class="pnav__toggle" aria-expanded="false" aria-controls="pnav-menu" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
+      <span class="pnav__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="pnav__toggle-txt">Menú</span>
     </button>
 
     <nav class="pnav__menu" id="pnav-menu" aria-label="Principal">
@@ -80,6 +81,7 @@
         {% endif %}
         <a class="pnav__cta" href="{{ '/fhir/ig/' | relative_url }}" target="_blank" rel="noopener">Guías FHIR&nbsp;↗</a>
       </div>
+      <button type="button" class="pnav__close">✕&nbsp; Cerrar menú</button>
     </nav>
   </div>
 </header>
@@ -95,6 +97,18 @@
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      var txt = toggle.querySelector('.pnav__toggle-txt');
+      if (txt) txt.textContent = open ? 'Cerrar' : 'Menú';
+    });
+    /* Botón "Cerrar menú" al final del menú desplegado (celular) */
+    var closeBtn = menu.querySelector('.pnav__close');
+    if (closeBtn) closeBtn.addEventListener('click', function () {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      var txt = toggle.querySelector('.pnav__toggle-txt');
+      if (txt) txt.textContent = 'Menú';
+      toggle.focus();
     });
   }
   /* Sombra al hacer scroll */
