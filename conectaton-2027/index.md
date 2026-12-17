@@ -3,7 +3,7 @@ layout: portal
 title: Conectatón MINSAL 2027
 nav_exclude: true
 description: >-
-  Conectatón MINSAL 2027, 10 y 11 de mayo: jornada colaborativa en la que
+  Conectatón MINSAL 2027, en mayo: jornada colaborativa en la que
   Servicios de Salud y proveedores tecnológicos prueban el intercambio de
   información clínica bajo estándares comunes.
 ---
@@ -12,10 +12,9 @@ description: >-
 
 <section class="cx-hero">
   <div class="wrap cx-hero__grid">
-    <div class="cx-tab" aria-label="10 y 11 de mayo de 2027">
+    <div class="cx-tab" aria-label="Mayo de 2027">
       <span class="cx-tab__std">SAVE THE DATE</span>
-      <span class="cx-tab__d">10</span><span class="cx-tab__plus">&</span><span class="cx-tab__d">11</span>
-      <span class="cx-tab__m">MAYO</span><span class="cx-tab__y">2027</span>
+      <span class="cx-tab__m cx-tab__m--solo">MAYO</span><span class="cx-tab__y">2027</span>
     </div>
     <div class="cx-hero__copy">
       <img class="cx-logo" src="{{ '/assets/images/conectaton/logo-conectaton.png' | relative_url }}" width="1000" height="453"
@@ -29,7 +28,7 @@ description: >-
       </p>
       <div><a class="btn btn--primary" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">Quiero más información</a></div>
       <p class="cx-facts">
-        <span><b>10 y 11 de mayo de 2027</b></span>
+        <span><b>Mayo de 2027</b></span>
         <span>Sede por confirmar</span>
         <span>Inscripciones oficiales desde el 9 de marzo</span>
       </p>
@@ -136,7 +135,7 @@ description: >-
       <li><span class="cx-steps__when">23 mar</span><div><strong>Webinar técnico</strong><span class="cx-steps__sub">Arquitectura, estándares y escenarios</span></div></li>
       <li><span class="cx-steps__when">16 abr</span><div><strong>Cierre de inscripciones</strong></div></li>
       <li><span class="cx-steps__when">19 abr</span><div><strong>Publicación de guías técnicas</strong><span class="cx-steps__sub">Y apertura del canal de consultas</span></div></li>
-      <li class="is-hot"><span class="cx-steps__when">10 y 11 may</span><div><strong>Conectatón MINSAL 2027</strong><span class="cx-steps__sub">Sede por confirmar</span></div></li>
+      <li class="is-hot"><span class="cx-steps__when">Mayo 2027</span><div><strong>Conectatón MINSAL 2027</strong><span class="cx-steps__sub">Sede por confirmar</span></div></li>
       <li><span class="cx-steps__when">Junio</span><div><strong>Presentación de resultados</strong></div></li>
     </ol>
   </div>
@@ -158,7 +157,7 @@ description: >-
   <div class="wrap">
     <div>
       <h2>Nos vemos en la Conectatón</h2>
-      <p>10 y 11 de mayo de 2027 · Una iniciativa del Ministerio de Salud</p>
+      <p>Mayo de 2027 · Una iniciativa del Ministerio de Salud</p>
       <p>Consultas: <a href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">conectaton@minsal.cl</a></p>
     </div>
     <a class="btn" href="mailto:conectaton@minsal.cl?subject=Conectat%C3%B3n%20MINSAL%202027">Contáctanos</a>

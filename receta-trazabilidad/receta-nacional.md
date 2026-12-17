@@ -148,11 +148,12 @@ sequenceDiagram
     </p>
     <ul>
       <li><code>MedicationRequest</code>: la prescripción emitida por el profesional.</li>
-      <li><code>MedicationDispense</code>: la dispensación registrada por la farmacia, enlazada a la prescripción mediante el elemento <code>authorizingPrescription</code>.</li>
+      <li><code>MedicationDispense</code>: la dispensación registrada en el recinto de dispensación, enlazada a la prescripción mediante el elemento <code>authorizingPrescription</code>.</li>
       <li><code>Medication</code>: el producto farmacéutico prescrito o dispensado.</li>
       <li><code>Patient</code>: el usuario para quien se prescribe.</li>
       <li><code>Practitioner</code>: el profesional que prescribe o dispensa.</li>
-      <li><code>Organization</code>: el establecimiento o farmacia que interviene.</li>
+      <li><code>PractitionerRole</code>: el rol con que el profesional actúa (prescriptor o dispensador) y el lugar donde lo ejerce. Es el recurso que se informa como <code>requester</code> de la prescripción y como <code>performer</code> de la dispensación.</li>
+      <li><code>Location</code>: el recinto de dispensación donde se entrega el medicamento.</li>
     </ul>
 
     <div class="diagram">
@@ -161,7 +162,7 @@ sequenceDiagram
         hace referencia a cuál; el enlace entre lo recetado y lo dispensado
         se hace explícito a través de <code>authorizingPrescription</code>.
       </p>
-      <div class="diagram__canvas" role="img" aria-label="Diagrama de clases: MedicationRequest referencia a Medication, Patient y Practitioner; MedicationDispense referencia a Medication, Patient, Practitioner, Organization y, mediante authorizingPrescription, al MedicationRequest correspondiente.">
+      <div class="diagram__canvas" role="img" aria-label="Diagrama de clases: MedicationRequest referencia a Medication, Patient y PractitionerRole (requester); MedicationDispense referencia a Medication, Patient, PractitionerRole (performer), Location (recinto de dispensación) y, mediante authorizingPrescription, al MedicationRequest correspondiente. PractitionerRole referencia al Practitioner y a la Location donde ejerce.">
         <pre class="mermaid">
 classDiagram
     class MedicationRequest {
@@ -173,20 +174,28 @@ classDiagram
       +medicationReference
       +subject
       +performer
+      +location
       +authorizingPrescription
+    }
+    class PractitionerRole {
+      +practitioner
+      +location
     }
     class Medication
     class Patient
     class Practitioner
-    class Organization
+    class Location
 
     MedicationRequest --> Medication : medicationReference
     MedicationRequest --> Patient : subject
-    MedicationRequest --> Practitioner : requester
+    MedicationRequest --> PractitionerRole : requester
     MedicationDispense --> Medication : medicationReference
     MedicationDispense --> Patient : subject
-    MedicationDispense --> Organization : performer
+    MedicationDispense --> PractitionerRole : performer
+    MedicationDispense --> Location : location
     MedicationDispense --> MedicationRequest : authorizingPrescription
+    PractitionerRole --> Practitioner : practitioner
+    PractitionerRole --> Location : location
         </pre>
       </div>
     </div>

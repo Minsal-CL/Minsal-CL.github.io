@@ -196,6 +196,7 @@ body.portal .portal-main { display: block; }
 .portal .pnav__cta:hover { background: var(--p-blue-dk); }
 
 .pnav__toggle { display: none; }
+.pnav__close { display: none; }
 
 @media (max-width: 72rem) {
   .pnav__inner { flex-wrap: wrap; }
@@ -221,6 +222,30 @@ body.portal .portal-main { display: block; }
     box-shadow: none;
   }
   .pnav__actions { justify-content: flex-start; }
+}
+
+// Botón del menú en pantallas chicas (portal-gob.css lo muestra bajo 90rem):
+// ícono + texto; al abrir, las tres rayas se convierten en una X, y al final
+// del menú hay un botón "Cerrar menú".
+@media (max-width: 90rem) {
+  .pnav .pnav__toggle {
+    flex-direction: row; gap: .45rem; width: auto; padding: 0 .75rem;
+    font: inherit; font-size: .9rem; font-weight: 600; color: var(--p-ink);
+  }
+  .pnav .pnav__toggle .pnav__bars { display: flex; flex-direction: column; gap: 4px; width: auto; height: auto; background: none; }
+  .pnav .pnav__toggle .pnav__toggle-txt { width: auto; height: auto; background: none; border-radius: 0; }
+  .pnav .pnav__bars span { display: block; width: 18px; height: 2px; background: var(--p-ink); border-radius: 2px; transition: transform .18s ease, opacity .18s ease; }
+  .pnav.is-open .pnav__toggle { border-color: var(--p-blue); background: var(--p-blue-tint); color: var(--p-blue); }
+  .pnav.is-open .pnav__bars span { background: var(--p-blue); }
+  .pnav.is-open .pnav__bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .pnav.is-open .pnav__bars span:nth-child(2) { opacity: 0; }
+  .pnav.is-open .pnav__bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .pnav .pnav__close {
+    display: block; width: 100%; padding: .7rem 1rem;
+    border: 1px solid var(--p-line); border-radius: 10px; background: #fff;
+    font: inherit; font-size: .95rem; font-weight: 600; color: var(--p-ink); cursor: pointer;
+  }
+  .pnav .pnav__close:hover { border-color: var(--p-blue); background: var(--p-blue-tint); }
 }
 
 // --- Botones -------------------------------------------------
@@ -759,3 +784,35 @@ body.portal .cta-band { padding-block: clamp(1.5rem, 4vw, 3rem); }
 .portal .diagram__img { display: block; margin-top: 1.5rem; border: 1px solid var(--p-line-soft); border-radius: var(--p-radius); overflow: hidden; background: #fff; }
 .portal .diagram__img img { display: block; width: 100%; height: auto; }
 .portal .diagram__list { margin: 1rem 0 0; padding-left: 1.2rem; max-width: 70ch; display: grid; gap: .55rem; line-height: 1.65; }
+
+// --- Conectatón en la portada (index.md) ---------------------
+body.portal .cx-home { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.portal .cx-home__card {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr);
+  border: 1px solid var(--p-line); border-radius: var(--p-radius);
+  overflow: hidden; background: #fff; box-shadow: var(--p-shadow);
+}
+.portal .cx-home__date {
+  background: #40c4c0; color: #fff; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .2rem; padding: 1.25rem .75rem;
+}
+.portal .cx-home__std { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.portal .cx-home__m { font-size: 2rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+.portal .cx-home__y { font-size: 1.2rem; font-weight: 300; }
+.portal .cx-home__body { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: .75rem; align-content: center; }
+.portal .cx-home__logo { width: 100%; max-width: 15rem; height: auto; }
+.portal .cx-home__body h2 { margin: 0; }
+.portal .cx-home__body p { margin: 0; max-width: 62ch; color: var(--p-muted); }
+.portal .cx-home__actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+@media (max-width: 38rem) {
+  .portal .cx-home__card { grid-template-columns: minmax(0, 1fr); }
+  .portal .cx-home__date { flex-direction: row; gap: .75rem; padding: .8rem 1rem; }
+}
+
+// --- Texto justificado en el contenido -------------------------
+// Párrafos y listas del contenido van justificados (con guiones automáticos,
+// el sitio está en es-CL). Los bloques centrados conservan su alineación.
+.portal-main :where(p, li, dd, figcaption),
+.main-content :where(p, li, dd) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.portal-main :where(.eco, .fig, .cx-tab, .cx-home__date, .stat, .chips, .eco__items) :where(p, li, span, figcaption) { text-align: inherit; }
