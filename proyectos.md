@@ -31,7 +31,9 @@ description: >-
 
     <div class="pcard-grid" id="pcard-grid">
       {%- for p in site.data.projects -%}
+        {%- unless p.tipo == 'caso' %}
         {% include portal/project_card.html p=p %}
+        {%- endunless -%}
       {%- endfor -%}
     </div>
     <p class="empty-msg" hidden>No hay proyectos en ese estado.</p>

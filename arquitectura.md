@@ -134,7 +134,7 @@ description: >-
   </div>
 </section>
 
-<section class="band band--tint">
+<section class="band band--tint" id="trayectoria">
   <div class="wrap">
     <header class="sec-head">
       <p class="kicker">4 · Trayectoria</p>

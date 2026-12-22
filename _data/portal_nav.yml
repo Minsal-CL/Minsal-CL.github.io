@@ -1,26 +1,79 @@
-# Navegación superior del portal. match = fragmento de URL para marcar activo.
+# Navegación superior del portal, ordenada según el mapa del sitio
+# (Nivel 2: categorías; Nivel 3: contenidos).
+#   match:     fragmento(s) de URL que marcan la categoría como activa
+#              ("EXACT:/" = solo la portada). Varios fragmentos separados por "|".
+#   highlight: se muestra destacado (ver _sass/custom/_conectaton.scss).
+#   children:  submenú desplegable. desc es opcional; ext abre en otra pestaña.
+#   all:       enlace "Ver todo" al pie del submenú (opcional).
+
 - label: "Conectatón 2027"
   url: "/conectaton-2027/"
   match: "/conectaton-2027"
-  highlight: true   # se muestra destacado (ver _sass/custom/_conectaton.scss)
+  highlight: true
+  children:
+    - { label: "Qué es la Conectatón", url: "/conectaton-2027/#que-es" }
+    - { label: "Tracks de trabajo", url: "/conectaton-2027/#tracks" }
+    - { label: "Quiénes participan", url: "/conectaton-2027/#participan" }
+    - { label: "Calendario", url: "/conectaton-2027/#fechas" }
+
 - label: "Inicio"
   url: "/"
   match: "EXACT:/"
-- label: "Qué hacemos"
+
+- label: "Sobre interoperabilidad"
   url: "/que-hacemos.html"
   match: "/que-hacemos"
-- label: "Arquitectura"
+  children:
+    - { label: "Qué es la interoperabilidad", url: "/que-hacemos.html" }
+    - { label: "Propósito y alcance", url: "/que-hacemos.html#alcance" }
+    - { label: "Historia y evolución", url: "/arquitectura.html#trayectoria" }
+
+- label: "Arquitectura y componentes"
   url: "/arquitectura.html"
-  match: "/arquitectura"
-- label: "Componentes"
-  url: "/componentes.html"
-  match: "/componentes"
-- label: "Receta y Trazabilidad"
-  url: "/receta-trazabilidad/"
-  match: "/receta-trazabilidad"
+  match: "/arquitectura|/componentes|/docs/"
+  children:
+    - { label: "Modelo de arquitectura nacional", url: "/arquitectura.html" }
+    - { label: "Principios arquitecturales", url: "/docs/especificacion-de-la-arquitectura/principios-arquitectura.html" }
+    - { label: "Índice Maestro de Pacientes (MPI)", url: "/docs/componentes-de-la-arquitectura/empi.html" }
+    - { label: "Directorio de Prestadores (HPD)", url: "/docs/componentes-de-la-arquitectura/hpd.html" }
+    - { label: "Maestro de Prestadores (MFR)", url: "/docs/componentes-de-la-arquitectura/mfr.html" }
+    - { label: "Servicios Terminológicos", url: "/docs/componentes-de-la-arquitectura/terminologicos.html" }
+    - { label: "Núcleo de Interoperabilidad de Datos (NID)", url: "/componentes.html#nid" }
+  all: { label: "Ver todos los componentes", url: "/componentes.html" }
+
 - label: "Proyectos"
   url: "/proyectos.html"
-  match: "/proyectos"
-- label: "Recursos"
-  url: "/recursos.html"
-  match: "/recursos"
+  match: "/proyectos|/receta-trazabilidad"
+  children:
+    - { label: "Receta Electrónica", url: "/receta-trazabilidad/receta-nacional.html" }
+    - { label: "Trazabilidad de Medicamentos", url: "/receta-trazabilidad/trazabilidad.html" }
+    - { label: "Receta y Trazabilidad: visión general", url: "/receta-trazabilidad/" }
+  all: { label: "Ver todos los proyectos", url: "/proyectos.html" }
+
+- label: "Casos de uso"
+  url: "/casos-de-uso.html"
+  match: "/casos-de-uso"
+  children:
+    - { label: "Tiempos de Espera", url: "/casos-de-uso.html#tei" }
+    - { label: "Laboratorio Clínico", url: "/casos-de-uso.html#laboratorio" }
+    - { label: "Imagenología", url: "/casos-de-uso.html#imagenologia" }
+    - { label: "Urgencias", url: "/casos-de-uso.html#urgencia" }
+    - { label: "Atención hospitalaria y ambulatoria", url: "/casos-de-uso.html#hospitalaria-ambulatoria" }
+
+- label: "Documentación técnica"
+  url: "/fhir/ig/"
+  match: "/recursos|/norma-tecnica"
+  children:
+    - { label: "Catálogo de Guías FHIR", desc: "Guías de Implementación publicadas.", url: "/fhir/ig/", ext: true }
+    - { label: "Estándares y perfiles", url: "/docs/especificacion-de-la-arquitectura/estandares-perfiles.html" }
+    - { label: "Normativas: Norma Técnica N.° 231", url: "/norma-tecnica-231.html" }
+    - { label: "Recursos técnicos", url: "/recursos.html" }
+
+- label: "Comunidad y soporte"
+  url: "/comunidad.html"
+  match: "/comunidad|/comentarios"
+  children:
+    - { label: "Preguntas frecuentes", url: "/comunidad.html#faq" }
+    - { label: "Comentarios de guías", url: "/comentarios.html" }
+    - { label: "Solicitud de accesos", url: "/comunidad.html#accesos" }
+    - { label: "Contacto y soporte técnico", url: "/comunidad.html#contacto" }

@@ -53,7 +53,7 @@ description: >-
   </div>
 </section>
 
-<section class="band band--tint">
+<section class="band band--tint" id="alcance">
   <div class="wrap">
     <header class="sec-head">
       <p class="kicker">Alcance</p>

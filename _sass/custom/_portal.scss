@@ -173,6 +173,25 @@ body.portal .portal-main { display: block; }
   font-size: .82rem;
   font-weight: 650;
 }
+// Submenús del menú principal (children en _data/portal_nav.yml): se abren
+// hacia la derecha desde su categoría; los dos últimos, hacia la izquierda.
+.pnav__dropdown-panel { left: 0; right: auto; width: 17rem; z-index: 20; }
+.pnav__links > li:nth-last-child(-n+2) .pnav__dropdown-panel { left: auto; right: 0; }
+.pnav__dropdown-panel a { padding: .55rem .7rem; border-radius: 8px; }
+// Conectatón destacado también cuando es un submenú
+.pnav__dropdown--hl summary {
+  color: #0d5f5c; background: rgba(64, 196, 192, .16);
+  box-shadow: inset 0 0 0 1px rgba(31, 143, 139, .45); font-weight: 640;
+}
+.pnav__dropdown--hl summary::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .4rem;
+  border-radius: 50%; background: #40c4c0; vertical-align: middle;
+}
+.pnav__dropdown--hl summary:hover,
+.pnav__dropdown--hl[open] summary { color: #0d5f5c; background: rgba(64, 196, 192, .28); }
+.pnav__dropdown--hl summary[aria-current="page"] { color: #fff; background: #1f8f8b; box-shadow: none; }
+.pnav__dropdown--hl summary[aria-current="page"]::before { background: #fff; }
+
 @media (hover: hover) and (min-width: 72.001rem) {
   .pnav__dropdown:hover { z-index: 1; }
   .pnav__dropdown:hover .pnav__dropdown-panel { display: grid; }
@@ -224,6 +243,24 @@ body.portal .portal-main { display: block; }
   .pnav__actions { justify-content: flex-start; }
 }
 
+// Escritorio: con las 8 categorías del mapa del sitio el menú no cabe al lado
+// del nombre del portal, así que va en una segunda fila, a todo el ancho.
+@media (min-width: 90.001rem) {
+  .pnav__inner { flex-wrap: wrap; min-height: 0; row-gap: 0; padding-top: .55rem; }
+  .pnav__brand { min-height: 2.6rem; }
+  .pnav__menu {
+    flex: 1 1 100%; justify-content: space-between;
+    margin-top: .45rem; padding-block: .3rem .45rem;
+    border-top: 1px solid var(--p-line-soft);
+    gap: 1rem;
+  }
+  .pnav__links { gap: 0; }
+  // más específico que portal-gob.css, que se carga después
+  .pnav .pnav__links a, .pnav .pnav__dropdown summary { padding-inline: .4rem; font-size: .86rem; }
+  .pnav__dropdown summary::after { margin-left: .2rem; }
+  .pnav__links a.pnav__hl, .pnav__dropdown--hl summary { margin-inline: 0 .2rem; }
+}
+
 // Botón del menú en pantallas chicas (portal-gob.css lo muestra bajo 90rem):
 // ícono + texto; al abrir, las tres rayas se convierten en una X, y al final
 // del menú hay un botón "Cerrar menú".
@@ -246,6 +283,9 @@ body.portal .portal-main { display: block; }
     font: inherit; font-size: .95rem; font-weight: 600; color: var(--p-ink); cursor: pointer;
   }
   .pnav .pnav__close:hover { border-color: var(--p-blue); background: var(--p-blue-tint); }
+  // En el menú desplegado los submenús van en línea, bajo su categoría
+  .pnav .pnav__dropdown-panel { position: static; width: auto; margin: .2rem 0 .4rem .7rem; box-shadow: none; border-left: 3px solid var(--p-line); border-radius: 0 8px 8px 0; }
+  .pnav .pnav__dropdown--hl summary { display: inline-block; margin-inline: .3rem 0; }
 }
 
 // --- Botones -------------------------------------------------
