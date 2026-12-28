@@ -39,37 +39,34 @@
           {%- if item.match contains 'EXACT:' -%}
             {%- assign exact = item.match | remove: 'EXACT:' -%}
             {%- if page.url == exact -%}{%- assign is_active = true -%}{%- endif -%}
-          {%- elsif page.url contains item.match -%}
-            {%- assign is_active = true -%}
+          {%- else -%}
+            {%- assign frags = item.match | split: '|' -%}
+            {%- for fr in frags -%}{%- if page.url contains fr -%}{%- assign is_active = true -%}{%- endif -%}{%- endfor -%}
           {%- endif -%}
-          <li>
-            {%- if item.label == 'Componentes' -%}
-            <details class="pnav__dropdown">
-              <summary{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</summary>
-              <div class="pnav__dropdown-panel">
-                <a href="{{ '/docs/componentes-de-la-arquitectura/empi.html' | relative_url }}">
-                  <strong>Índice Maestro de Pacientes</strong>
-                  <span>Identificación consistente de pacientes entre sistemas.</span>
-                </a>
-                <a href="{{ '/docs/componentes-de-la-arquitectura/hpd.html' | relative_url }}">
-                  <strong>Directorio de Prestadores</strong>
-                  <span>Información confiable sobre los profesionales que prestan atención de salud.</span>
-                </a>
-                <a href="{{ '/docs/componentes-de-la-arquitectura/mfr.html' | relative_url }}">
-                  <strong>Maestro Prestadores Institucionales</strong>
-                  <span>Directorio de establecimientos de salud, con identificación y ubicación.</span>
-                </a>
-                <a href="{{ '/docs/componentes-de-la-arquitectura/terminologicos.html' | relative_url }}">
-                  <strong>Servicios Terminológicos</strong>
-                  <span>Códigos y conceptos clínicos con significado compartido.</span>
-                </a>
-                <a class="pnav__dropdown-all" href="{{ item.url | relative_url }}">Ver todos los componentes</a>
-              </div>
-            </details>
-            {%- else -%}
-            <a href="{{ item.url | relative_url }}"{% if item.highlight %} class="pnav__hl"{% endif %}{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
-            {%- endif -%}
+          {%- if item.children -%}
+          {%- assign first = item.children | first -%}
+          <li class="pnav__item pnav__item--sub">
+            <div class="pnav__top">
+              <a class="pnav__toplink{% if item.highlight %} pnav__hl{% endif %}" href="{{ first.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+              <button type="button" class="pnav__subtoggle" aria-expanded="false" aria-label="Ver opciones de {{ item.label }}"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            </div>
+            <div class="pnav__dropdown-panel">
+              {%- for ch in item.children %}
+              <a href="{{ ch.url | relative_url }}"{% if ch.ext %} target="_blank" rel="noopener"{% endif %}>
+                <strong>{{ ch.label }}{% if ch.ext %}&nbsp;↗{% endif %}</strong>
+                {%- if ch.desc %}<span>{{ ch.desc }}</span>{% endif %}
+              </a>
+              {%- endfor %}
+              {%- if item.all %}
+              <a class="pnav__dropdown-all" href="{{ item.all.url | relative_url }}">{{ item.all.label }}</a>
+              {%- endif %}
+            </div>
           </li>
+          {%- else -%}
+          <li class="pnav__item">
+            <a href="{{ item.url | relative_url }}"{% if item.highlight %} class="pnav__hl"{% endif %}{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          </li>
+          {%- endif -%}
         {%- endfor -%}
       </ul>
       <div class="pnav__actions">
@@ -111,6 +108,32 @@
       toggle.focus();
     });
   }
+  /* Submenús: en escritorio se abren al pasar el mouse (CSS); la flecha los
+     abre con clic o toque (celular, tablet, teclado). El nombre de la categoría
+     lleva a su primera página. */
+  var subs = [].slice.call(nav.querySelectorAll('.pnav__item--sub'));
+  function closeSubs(except) {
+    subs.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('is-sub-open');
+      var b = li.querySelector('.pnav__subtoggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  subs.forEach(function (li) {
+    var btn = li.querySelector('.pnav__subtoggle');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains('is-sub-open');
+      closeSubs(li);
+      li.classList.toggle('is-sub-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) closeSubs(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSubs(); });
+
   /* Sombra al hacer scroll */
   var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 4); };
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });

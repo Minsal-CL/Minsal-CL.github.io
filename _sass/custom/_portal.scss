@@ -173,6 +173,49 @@ body.portal .portal-main { display: block; }
   font-size: .82rem;
   font-weight: 650;
 }
+// Submenús del menú principal (children en _data/portal_nav.yml): se abren
+// hacia la derecha desde su categoría; los dos últimos, hacia la izquierda.
+.pnav__dropdown-panel { left: 0; right: auto; width: 17rem; z-index: 20; }
+.pnav__links > li:nth-last-child(-n+2) .pnav__dropdown-panel { left: auto; right: 0; }
+.pnav__dropdown-panel a { padding: .55rem .7rem; border-radius: 8px; }
+// Categoría con submenú: el nombre lleva a la primera página y la flecha
+// despliega la lista. En escritorio la lista también se abre al pasar el mouse.
+.pnav__item--sub { position: relative; }
+.pnav__top { display: flex; align-items: center; }
+.pnav__subtoggle {
+  border: 0; background: none; padding: .3rem .1rem; margin-left: -.3rem;
+  color: var(--p-muted); font: inherit; font-size: .9rem; line-height: 1;
+  border-radius: 6px; cursor: pointer;
+}
+.pnav__subtoggle span { display: inline-flex; transition: transform .15s ease; }
+.pnav__subtoggle svg { display: block; }
+.pnav__subtoggle:hover { color: var(--p-blue); }
+.pnav__item--sub > .pnav__dropdown-panel { display: none; }
+.pnav__item--sub.is-sub-open > .pnav__dropdown-panel { display: grid; }
+.pnav__item--sub.is-sub-open .pnav__subtoggle span { transform: rotate(180deg); }
+@media (min-width: 90.001rem) {
+  .pnav__item--sub:hover > .pnav__dropdown-panel,
+  .pnav__item--sub:focus-within > .pnav__dropdown-panel { display: grid; }
+  .pnav__item--sub:hover .pnav__subtoggle span { transform: rotate(180deg); }
+  .pnav__item--sub:hover > .pnav__top .pnav__toplink:not(.pnav__hl) { background: var(--p-tint); color: var(--p-ink); }
+  // puente invisible para que el mouse pase del nombre a la lista sin que se cierre
+  .pnav__item--sub > .pnav__dropdown-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -.7rem; height: .7rem; }
+}
+
+// Conectatón destacado también cuando es un submenú
+.pnav__dropdown--hl summary {
+  color: #0d5f5c; background: rgba(64, 196, 192, .16);
+  box-shadow: inset 0 0 0 1px rgba(31, 143, 139, .45); font-weight: 640;
+}
+.pnav__dropdown--hl summary::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .4rem;
+  border-radius: 50%; background: #40c4c0; vertical-align: middle;
+}
+.pnav__dropdown--hl summary:hover,
+.pnav__dropdown--hl[open] summary { color: #0d5f5c; background: rgba(64, 196, 192, .28); }
+.pnav__dropdown--hl summary[aria-current="page"] { color: #fff; background: #1f8f8b; box-shadow: none; }
+.pnav__dropdown--hl summary[aria-current="page"]::before { background: #fff; }
+
 @media (hover: hover) and (min-width: 72.001rem) {
   .pnav__dropdown:hover { z-index: 1; }
   .pnav__dropdown:hover .pnav__dropdown-panel { display: grid; }
@@ -224,6 +267,21 @@ body.portal .portal-main { display: block; }
   .pnav__actions { justify-content: flex-start; }
 }
 
+// Escritorio: nombre del portal y las 8 categorías del mapa del sitio en una
+// sola fila. Para que quepan, el nombre va en dos líneas y el botón "Guías FHIR"
+// se oculta (es el primer enlace de "Documentación técnica").
+@media (min-width: 90.001rem) {
+  .pnav__inner { gap: 1rem; }
+  .pnav__brand-text b { display: block; width: 8.6rem; line-height: 1.15; white-space: normal; }
+  .pnav__menu { gap: .75rem; }
+  .pnav__links { gap: 0; }
+  // más específico que portal-gob.css, que se carga después
+  .pnav .pnav__links a, .pnav .pnav__dropdown summary { padding-inline: .38rem; font-size: .85rem; }
+  .pnav .pnav__cta { display: none; }
+  .pnav__dropdown summary::after { margin-left: .2rem; }
+  .pnav__links a.pnav__hl, .pnav__dropdown--hl summary { margin-inline: 0 .2rem; }
+}
+
 // Botón del menú en pantallas chicas (portal-gob.css lo muestra bajo 90rem):
 // ícono + texto; al abrir, las tres rayas se convierten en una X, y al final
 // del menú hay un botón "Cerrar menú".
@@ -246,6 +304,16 @@ body.portal .portal-main { display: block; }
     font: inherit; font-size: .95rem; font-weight: 600; color: var(--p-ink); cursor: pointer;
   }
   .pnav .pnav__close:hover { border-color: var(--p-blue); background: var(--p-blue-tint); }
+  // En el menú desplegado los submenús van en línea, bajo su categoría
+  .pnav .pnav__dropdown-panel { position: static; width: auto; margin: .2rem 0 .4rem .7rem; box-shadow: none; border-left: 3px solid var(--p-line); border-radius: 0 8px 8px 0; }
+  .pnav .pnav__dropdown--hl summary { display: inline-block; margin-inline: .3rem 0; }
+  // celular: nombre a la izquierda, flecha como botón a la derecha
+  .pnav__top { justify-content: space-between; gap: .5rem; }
+  .pnav__toplink:not(.pnav__hl) { flex: 1; }
+  .pnav .pnav__subtoggle {
+    flex: none; width: 2.4rem; height: 2.4rem; margin: 0;
+    border: 1px solid var(--p-line); background: #fff; font-size: 1.05rem;
+  }
 }
 
 // --- Botones -------------------------------------------------
@@ -277,6 +345,30 @@ body.portal .hero { padding-block: clamp(1.75rem, 3.5vw, 3rem); }
 body.portal .hero .page-art { width: 180px; height: 180px; }
 body.portal .hero .page-art__ring--2 { inset: 28px; }
 body.portal .hero .page-art__tile { width: 80px; height: 80px; border-radius: 24px; }
+
+// Ilustración de cabecera animada (page-art, la genera _plugins/portal_gob.rb):
+// los puntos rojo y turquesa giran alrededor del ícono, el anillo punteado rota
+// lento y el ícono flota. Sin animación si la persona pidió reducir movimiento.
+.page-art { --pa-r: 110px; }
+body.portal .hero .page-art, .portal .page-hero .page-art { --pa-r: 90px; }
+.page-art .page-art__dot { inset: auto; top: 50%; left: 50%; margin: -7px 0 0 -7px; }
+.page-art .page-art__dot--b { margin: -5px 0 0 -5px; }
+@keyframes pa-orbit   { from { transform: rotate(0deg)   translateX(var(--pa-r)); } to { transform: rotate(360deg)  translateX(var(--pa-r)); } }
+@keyframes pa-orbit-b { from { transform: rotate(0deg)   translateX(calc(var(--pa-r) * .69)); } to { transform: rotate(-360deg) translateX(calc(var(--pa-r) * .69)); } }
+@keyframes pa-spin    { to { transform: rotate(360deg); } }
+@keyframes pa-float   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pa-glow    { 0%, 100% { box-shadow: 0 16px 36px rgba(15, 105, 180, .32); } 50% { box-shadow: 0 22px 44px rgba(15, 105, 180, .45); } }
+@media (prefers-reduced-motion: no-preference) {
+  .page-art .page-art__dot--a { animation: pa-orbit 14s linear infinite; animation-delay: -1.6s; }
+  .page-art .page-art__dot--b { animation: pa-orbit-b 20s linear infinite; animation-delay: -12s; }
+  .page-art .page-art__ring:not(.page-art__ring--2) { animation: pa-spin 60s linear infinite; }
+  .page-art .page-art__tile { animation: pa-float 5s ease-in-out infinite, pa-glow 5s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  // posiciones fijas parecidas a las originales
+  .page-art .page-art__dot--a { transform: rotate(-50deg) translateX(var(--pa-r)); }
+  .page-art .page-art__dot--b { transform: rotate(140deg) translateX(calc(var(--pa-r) * .69)); }
+}
 body.portal .band { padding-block: clamp(2rem, 4vw, 3.25rem); }
 body.portal .sec-head { margin-bottom: 1.75rem; }
 body.portal .cta-band { padding-block: clamp(1.5rem, 4vw, 3rem); }

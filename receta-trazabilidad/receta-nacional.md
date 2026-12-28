@@ -52,9 +52,7 @@ breadcrumbs:
       <p class="step__n">Alcance</p>
       <p>
         Cubre la emisión de la receta, su transporte hacia la farmacia y el
-        registro de la dispensación. [POR COMPLETAR: alcance detallado —
-        tipos de receta cubiertos, establecimientos y modalidades de
-        dispensación incluidas en el alcance actual].
+        registro de la dispensación.
       </p>
     </div>
   </div>
@@ -205,14 +203,12 @@ classDiagram
       El dominio farmacéutico se codifica con <strong>Semántikos 2.0</strong>
       sobre <strong>OCL</strong> (Open Concept Lab), servido en tiempo de
       ejecución a través de <strong>Snowstorm</strong>.
-      [POR COMPLETAR: value sets y binding strength por elemento].
     </p>
 
     <h3>Guía de implementación</h3>
     <p>
-      [POR COMPLETAR: enlace a la Guía de Implementación (IG) de Receta
-      Nacional, endpoints del ambiente de pruebas y de producción, y
-      perfiles publicados].
+      Los perfiles, la terminología y los ejemplos están en la
+      <a href="https://interoperabilidad.minsal.cl/fhir/ig/snre" target="_blank" rel="noopener">Guía de Implementación del Sistema Nacional de Receta Electrónica ↗</a>.
     </p>
       </div>
     </details>
