@@ -348,6 +348,30 @@ body.portal .hero { padding-block: clamp(1.75rem, 3.5vw, 3rem); }
 body.portal .hero .page-art { width: 180px; height: 180px; }
 body.portal .hero .page-art__ring--2 { inset: 28px; }
 body.portal .hero .page-art__tile { width: 80px; height: 80px; border-radius: 24px; }
+
+// Ilustración de cabecera animada (page-art, la genera _plugins/portal_gob.rb):
+// los puntos rojo y turquesa giran alrededor del ícono, el anillo punteado rota
+// lento y el ícono flota. Sin animación si la persona pidió reducir movimiento.
+.page-art { --pa-r: 110px; }
+body.portal .hero .page-art, .portal .page-hero .page-art { --pa-r: 90px; }
+.page-art .page-art__dot { inset: auto; top: 50%; left: 50%; margin: -7px 0 0 -7px; }
+.page-art .page-art__dot--b { margin: -5px 0 0 -5px; }
+@keyframes pa-orbit   { from { transform: rotate(0deg)   translateX(var(--pa-r)); } to { transform: rotate(360deg)  translateX(var(--pa-r)); } }
+@keyframes pa-orbit-b { from { transform: rotate(0deg)   translateX(calc(var(--pa-r) * .69)); } to { transform: rotate(-360deg) translateX(calc(var(--pa-r) * .69)); } }
+@keyframes pa-spin    { to { transform: rotate(360deg); } }
+@keyframes pa-float   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pa-glow    { 0%, 100% { box-shadow: 0 16px 36px rgba(15, 105, 180, .32); } 50% { box-shadow: 0 22px 44px rgba(15, 105, 180, .45); } }
+@media (prefers-reduced-motion: no-preference) {
+  .page-art .page-art__dot--a { animation: pa-orbit 14s linear infinite; animation-delay: -1.6s; }
+  .page-art .page-art__dot--b { animation: pa-orbit-b 20s linear infinite; animation-delay: -12s; }
+  .page-art .page-art__ring:not(.page-art__ring--2) { animation: pa-spin 60s linear infinite; }
+  .page-art .page-art__tile { animation: pa-float 5s ease-in-out infinite, pa-glow 5s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  // posiciones fijas parecidas a las originales
+  .page-art .page-art__dot--a { transform: rotate(-50deg) translateX(var(--pa-r)); }
+  .page-art .page-art__dot--b { transform: rotate(140deg) translateX(calc(var(--pa-r) * .69)); }
+}
 body.portal .band { padding-block: clamp(2rem, 4vw, 3.25rem); }
 body.portal .sec-head { margin-bottom: 1.75rem; }
 body.portal .cta-band { padding-block: clamp(1.5rem, 4vw, 3rem); }
