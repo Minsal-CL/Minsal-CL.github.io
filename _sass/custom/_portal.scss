@@ -267,20 +267,17 @@ body.portal .portal-main { display: block; }
   .pnav__actions { justify-content: flex-start; }
 }
 
-// Escritorio: con las 8 categorías del mapa del sitio el menú no cabe al lado
-// del nombre del portal, así que va en una segunda fila, a todo el ancho.
+// Escritorio: nombre del portal y las 8 categorías del mapa del sitio en una
+// sola fila. Para que quepan, el nombre va en dos líneas y el botón "Guías FHIR"
+// se oculta (es el primer enlace de "Documentación técnica").
 @media (min-width: 90.001rem) {
-  .pnav__inner { flex-wrap: wrap; min-height: 0; row-gap: 0; padding-top: .55rem; }
-  .pnav__brand { min-height: 2.6rem; }
-  .pnav__menu {
-    flex: 1 1 100%; justify-content: space-between;
-    margin-top: .45rem; padding-block: .3rem .45rem;
-    border-top: 1px solid var(--p-line-soft);
-    gap: 1rem;
-  }
+  .pnav__inner { gap: 1rem; }
+  .pnav__brand-text b { display: block; width: 8.6rem; line-height: 1.15; white-space: normal; }
+  .pnav__menu { gap: .75rem; }
   .pnav__links { gap: 0; }
   // más específico que portal-gob.css, que se carga después
-  .pnav .pnav__links a, .pnav .pnav__dropdown summary { padding-inline: .4rem; font-size: .86rem; }
+  .pnav .pnav__links a, .pnav .pnav__dropdown summary { padding-inline: .38rem; font-size: .85rem; }
+  .pnav .pnav__cta { display: none; }
   .pnav__dropdown summary::after { margin-left: .2rem; }
   .pnav__links a.pnav__hl, .pnav__dropdown--hl summary { margin-inline: 0 .2rem; }
 }
